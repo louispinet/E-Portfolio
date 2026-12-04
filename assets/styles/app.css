@@ -1,3 +1,13 @@
-body {
-    background-color: skyblue;
+h1{
+    margin-left: 2rem;
+}
+
+h2{
+    font-size: 2rem;
+    margin-left: 2rem;
+}
+
+p{
+    font-size: 1rem;
+    margin-left: 2rem;
 }

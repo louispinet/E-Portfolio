@@ -1,29 +1,35 @@
-<h1>Mon CV</h1>
+{% extends 'base.html.twig' %}
 
-<h2>Pinet louis</h2>
-<p>20/22 Rue Follereau Roanne.</p>
-<p><a href="mailto:pinet.louis.pro@gmail.com">pinet.louis.pro@gmail.com</a></p>
-<p><a href="tel:0675961970">06 75 96 19 70</a></p>
-<p>15/11/2008 à Vichy.</p>
-<p>titulaire de l'assr 2 et du PSC1.</p>
+{% block title %}Mon CV{% endblock %}
 
-<h2>Diplômes:</h2>
-<p>Brevet des colleges passé en 2023, college jean batiste defilles, bellenave.</p>
-<p>Baccalauréat général obtenu en 2026, spésialité NSI et Théatre. lycée madame de staël, montluçont.</p>
+{% block body %}
+    <h1>Mon CV</h1>
 
-<h2>Expérience professionnelle:</h2>
-<p>Technicien Réseaux et fondateur MixTelecom SAS, aout 2025 - Aujoud'hui : {{ time_MixTelecom }}</p>
-<p>Membre Hackcess - association etudiant sur la cybersécurité, octobre 2026 - Aujoud'hui : {{ time_Hackcess }}</p>
-<p>Organisateur RCC'27 (Roanne Cyber Chalenge 2027), octobre 2026 - aujourd'hui : {{ time_RCC_27 }}</p>
+    <p>Nom : Pinet louis</p>
+    <p>adresse : 20/22 Rue Follereau Roanne.</p>
+    <p>mail : <a href="mailto:pinet.louis.pro@gmail.com">pinet.louis.pro@gmail.com</a></p>
+    <p>tel : <a href="tel:0675961970">06 75 96 19 70</a></p>
+    <p>date de naissance et lieu de naissance : 15/11/2008 à Vichy.</p>
+    <p>titulaire de l'assr 2 et du PSC1.</p>
 
-<h2>Activité exterieur:</h2>
-<p>Tir sportif, octobre 2026 - Aujoud'hui : {{ time_tir }}</p>
-<p>Patin à glace et hocket sur glace, octobre 2026 - Aujoud'hui : {{ time_patinoir }}</p>
+    <h2>Diplômes:</h2>
+    <p>Brevet des colleges passé en 2023, college jean batiste defilles, bellenave.</p>
+    <p>Baccalauréat général obtenu en 2026, spésialité NSI et Théatre. lycée madame de staël, montluçont.</p>
 
-<h2>centres d'intérêt</h2>
-<p>je suis passioné d'informatique et des reseaux.</p>
-<p>j'aimme egalment les jeux video d'aventure, d'exploration et d'action.</p>
+    <h2>Expérience professionnelle:</h2>
+    <p>Technicien Réseaux et fondateur MixTelecom SAS, aout 2025 - Aujoud'hui : {{ time_MixTelecom }}</p>
+    <p>Membre Hackcess - association etudiant sur la cybersécurité, octobre 2026 - Aujoud'hui : {{ time_Hackcess }}</p>
+    <p>Organisateur RCC'27 (Roanne Cyber Chalenge 2027), octobre 2026 - aujourd'hui : {{ time_RCC_27 }}</p>
 
-<h2>Langues:</h2>
-<p>Français: langue maternelle</p>
-<p>Anglais: niveau B2 Redaction ecrit, Niveau C1 oral et comprention</p>
+    <h2>Activité exterieur:</h2>
+    <p>Tir sportif, octobre 2026 - Aujoud'hui : {{ time_tir }}</p>
+    <p>Patin à glace et hocket sur glace, octobre 2026 - Aujoud'hui : {{ time_patinoir }}</p>
+
+    <h2>centres d'intérêt</h2>
+    <p>je suis passioné d'informatique et des reseaux.</p>
+    <p>j'aimme egalment les jeux video d'aventure, d'exploration et d'action.</p>
+
+    <h2>Langues:</h2>
+    <p>Français: langue maternelle</p>
+    <p>Anglais: niveau B2 Redaction ecrit, Niveau C1 oral et comprention</p>
+{% endblock %}
