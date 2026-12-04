@@ -16,11 +16,54 @@ final class PortailController extends AbstractController
         ]);
     }
     #[Route('/cv', name: 'app_cv')]
+    
     public function cv(): Response{
+       
+        $MixTelecomDuration = date_diff(
+            new \DateTime('2025-08-01'),
+            new \DateTime()
+        );
+
+        $HackcessDuration = date_diff(
+            new \DateTime('2026-10-01'),
+            new \DateTime()
+        );
+
+        $RCC27Duration = date_diff(
+            new \DateTime('2026-10-01'),
+            new \DateTime()
+        );
+
+        $TirDuration = date_diff(
+            new \DateTime('2026-10-01'),
+            new \DateTime()
+        );
+
+        $PatinoirDuration = date_diff(
+            new \DateTime('2026-10-01'),
+            new \DateTime()
+        );
+
         return $this->render('portail/cv.html.twig', [
-            'title' => 'Mon Curriculum Vitae',
-            'age' => 17,
-            'description' => "je suis en 1er année de BUT Reseaux et Télécommunications. Je suis à la recherche d'une alternance pour la rentrée afin de valider mon experiance professionnelle.",
+            'time_MixTelecom' =>  $MixTelecomDuration->y === 0
+                ? $MixTelecomDuration->format('%m mois')
+                : $MixTelecomDuration->format('%y ans, %m mois'),
+
+            'time_Hackcess' => $HackcessDuration->y === 0
+                ? $HackcessDuration->format('%m mois')
+                : $HackcessDuration->format('%y ans, %m mois'),
+            
+            'time_RCC_27' => $RCC27Duration->y === 0
+                ? $RCC27Duration->format('%m mois')
+                : $RCC27Duration->format('%y ans, %m mois'),
+        
+            'time_tir' => $TirDuration->y === 0
+                ? $TirDuration->format('%m mois')
+                : $TirDuration->format('%y ans, %m mois'),
+    
+            'time_patinoir' => $PatinoirDuration->y === 0
+                ? $PatinoirDuration->format('%m mois')
+                : $PatinoirDuration->format('%y ans, %m mois'),
         ]);
     }
     #[Route('/contact', name: 'app_contact')]
