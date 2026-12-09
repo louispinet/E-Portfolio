@@ -1,0 +1,36 @@
+#differente traduction francaise pour le cv
+title: Mon CV
+nom: nom
+adresse: adresse
+mail: mail
+tel: tel
+date_naissance1: date et lieu de naissance
+date_naissance2: 15/11/2008 à Vichy
+assr2: titulaire de l'ASSR 2 et du PSC1
+
+diplomes: Diplômes
+brevet : Brevet des colleges passé en 2023, college jean batiste defilles, bellenave.
+bac: Baccalauréat général obtenu en 2026, spésialité NSI et Théatre. lycée madame de staël, montluçont.
+
+experience_professionnelle: Expérience professionnelle
+MixTelecom: Technicien Réseaux et fondateur MixTelecom SAS, aout 2025 - Aujoud'hui
+Hackcess: Membre Hackcess - association etudiant sur la cybersécurité, octobre 2026 - Aujoud'hui
+RCC: Organisateur RCC'27 (Roanne Cyber Chalenge 2027), octobre 2026 - aujourd'hui 
+
+activites: Activités exterieures
+tir: Tir sportif, octobre 2026 - Aujoud'hui, soit
+patin: Patin à glace et hocket sur glace, octobre 2026 - Aujoud'hui, soit 
+
+centre_interet: Centre d'intérêt
+informatique: Informatique, programmation, cybersécurité et réseaux.
+jeux: j'aime egalment les jeux video d'aventure, d'exploration et d'action.
+
+langues: Langues
+francais: Français
+mother_tongue: langue maternelle
+anglais: Anglais
+level: niveau B2 expretion ecrite, niveau C1 oral et comprention.
+
+duree_mois: "%m% mois"
+duree_ans_mois: "%y% ans, %m% mois"
+switch_language: "🇬🇧 English"

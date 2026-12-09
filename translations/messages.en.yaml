@@ -1,0 +1,36 @@
+#differente traduction anglaise pour le cv
+title: My CV
+nom: name
+adresse: address
+mail: email
+tel: phone
+date_naissance1: date and place of birth
+date_naissance2: 15/11/2008 in Vichy
+assr2: holder of the ASSR 2 and PSC1 (first aid) certificates
+
+diplomes: Diplomas
+brevet: Brevet des collèges (middle school diploma) obtained in 2023, Jean-Baptiste Defilles middle school, Bellenave.
+bac: French general Baccalauréat obtained in 2026, majoring in Computer Science (NSI) and Theatre. Madame de Staël high school, Montluçon.
+
+experience_professionnelle: Work experience
+MixTelecom: Network technician and founder of MixTelecom SAS, August 2025 - present
+Hackcess: Member of Hackcess - student cybersecurity association, October 2026 - present
+RCC: Organiser of RCC'27 (Roanne Cyber Challenge 2027), October 2026 - present
+
+activites: Outdoor activities
+tir: Sport shooting, October 2026 - present, i.e.
+patin: Ice skating and ice hockey, October 2026 - present, i.e.
+
+centre_interet: Interests
+informatique: Computing, programming, cybersecurity and networking.
+jeux: I also enjoy adventure, exploration and action video games.
+
+langues: Languages
+francais: French
+mother_tongue: native language
+anglais: English
+level: B2 level in writing, C1 level in speaking and comprehension.
+
+duree_mois: "%m% months"
+duree_ans_mois: "%y% years, %m% months"
+switch_language: "🇫🇷 Français"

@@ -3,33 +3,39 @@
 {% block title %}Mon CV{% endblock %}
 
 {% block body %}
-    <h1>Mon CV</h1>
+    {# bouton de changement de langue : renvoie vers la meme page dans l'autre langue #}
+    {% set autre_langue = app.request.locale == 'fr' ? 'en' : 'fr' %}
+    <a href="{{ path('app_cv', {_locale: autre_langue}) }}" class="btn btn-outline-primary float-end" id="switch-language">
+        {{ 'switch_language'|trans }}
+    </a>
 
-    <p>Nom : Pinet louis</p>
-    <p>adresse : 20/22 Rue Follereau Roanne.</p>
-    <p>mail : <a href="mailto:pinet.louis.pro@gmail.com">pinet.louis.pro@gmail.com</a></p>
-    <p>tel : <a href="tel:0675961970">06 75 96 19 70</a></p>
-    <p>date de naissance et lieu de naissance : 15/11/2008 à Vichy.</p>
-    <p>titulaire de l'assr 2 et du PSC1.</p>
+    <h1>{{ title }}</h1>
 
-    <h2>Diplômes:</h2>
-    <p>Brevet des colleges passé en 2023, college jean batiste defilles, bellenave.</p>
-    <p>Baccalauréat général obtenu en 2026, spésialité NSI et Théatre. lycée madame de staël, montluçont.</p>
+    <p>{{ nom }} : Pinet louis</p>
+    <p>{{ adresse }} : 20/22 Rue Follereau Roanne.</p>
+    <p>{{ mail }} : <a href="mailto:pinet.louis.pro@gmail.com">pinet.louis.pro@gmail.com</a></p>
+    <p>{{ tel }} : <a href="tel:0675961970">06 75 96 19 70</a></p>
+    <p>{{ date_naissance1 }} : {{ date_naissance2 }}</p>
+    <p>{{ assr2 }}</p>
 
-    <h2>Expérience professionnelle:</h2>
-    <p>Technicien Réseaux et fondateur MixTelecom SAS, aout 2025 - Aujoud'hui : {{ time_MixTelecom }}</p>
-    <p>Membre Hackcess - association etudiant sur la cybersécurité, octobre 2026 - Aujoud'hui : {{ time_Hackcess }}</p>
-    <p>Organisateur RCC'27 (Roanne Cyber Chalenge 2027), octobre 2026 - aujourd'hui : {{ time_RCC_27 }}</p>
+    <h2>{{ diplomes }}:</h2>
+    <p>{{ brevet }}</p>
+    <p>{{ bac }}</p>
 
-    <h2>Activité exterieur:</h2>
-    <p>Tir sportif, octobre 2026 - Aujoud'hui : {{ time_tir }}</p>
-    <p>Patin à glace et hocket sur glace, octobre 2026 - Aujoud'hui : {{ time_patinoir }}</p>
+    <h2>{{ experience_professionnelle }}:</h2>
+    <p>{{ mixtelecom }} : {{ time_MixTelecom }}</p>
+    <p>{{ hackcess }} : {{ time_Hackcess }}</p>
+    <p>{{ rcc_27 }} : {{ time_RCC_27 }}</p>
 
-    <h2>centres d'intérêt</h2>
-    <p>je suis passioné d'informatique et des reseaux.</p>
-    <p>j'aimme egalment les jeux video d'aventure, d'exploration et d'action.</p>
+    <h2>{{ activites }}:</h2>
+    <p>{{ tir }} : {{ time_tir }}</p>
+    <p>{{ patin }} : {{ time_patinoir }}</p>
 
-    <h2>Langues:</h2>
-    <p>Français: langue maternelle</p>
-    <p>Anglais: niveau B2 Redaction ecrit, Niveau C1 oral et comprention</p>
+    <h2>{{ centre_interet }}</h2>
+    <p>{{ informatique }}</p>
+    <p>{{ jeux }}</p>
+
+    <h2>{{ langues }}:</h2>
+    <p>{{ francais }}: {{ mother_tongue }}</p>
+    <p>{{ anglais }}: {{ level }}</p>
 {% endblock %}
