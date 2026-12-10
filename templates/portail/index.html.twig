@@ -1,22 +1,45 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}salut PortailController!{% endblock %}
+{% block title %}{{ title_home }}{% endblock %}
 
 {% block body %}
-<style>
-    .example-wrapper { margin: 1em auto; max-width: 800px; width: 95%; font: 18px/1.5 sans-serif; }
-    .example-wrapper code { background: #F5F5F5; padding: 2px 6px; }
-</style>
+<main class="home container py-5">
 
-<div class="example-wrapper">
-    <h1>salut {{ controller_name }}! ✅</h1>
+    {# bandeau de presentation #}
+    <section class="home-hero card border-0 shadow-lg mb-5">
+        <div class="card-body p-4 p-md-5 text-center">
+            <div class="home-avatar mx-auto mb-4" aria-hidden="true">LP</div>
+            <h1 class="home-title display-5 fw-bold mb-2">{{ title_home }}</h1>
+            <p class="home-subtitle lead mb-3">{{ etude }}</p>
+            <span class="badge rounded-pill bg-primary home-badge">{{ groupe }}</span>
 
-    This friendly message is coming from:
-    <ul>
-        <li>Your controller at <code>C:/B2_pinet_louis/src/Controller/PortailController.php</code></li>
-        <li>Your template at <code>C:/B2_pinet_louis/templates/portail/index.html.twig</code></li>
-        <li>your cv at <a href="{{ path('app_cv') }}">Voir mon CV</a></li>
-        <li>your contact at <a href="{{ path('app_contact') }}">Me contacter</a></li>
-    </ul>
-</div>
+            <div class="d-flex flex-wrap justify-content-center gap-3 mt-4">
+                <a href="{{ path('app_cv', {_locale: app.request.locale}) }}" class="btn btn-success btn-lg home-btn">
+                    {{ voir_cv }}
+                </a>
+                <a href="mailto:pinet.louis.pro@gmail.com" class="btn btn-outline-light btn-lg home-btn">
+                    {{ me_contacter }}
+                </a>
+            </div>
+        </div>
+    </section>
+
+    {# texte de presentation #}
+    <section class="home-about">
+        <h2 class="home-section-title mb-4">{{ a_propos }}</h2>
+        <div class="row g-4">
+            {% for phrase in phrases_presentation %}
+                <div class="col-12 col-md-4">
+                    <div class="card h-100 home-card">
+                        <div class="card-body">
+                            <span class="home-card-number">0{{ loop.index }}</span>
+                            <p class="card-text mt-2 mb-0">{{ phrase }}</p>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+
+</main>
 {% endblock %}

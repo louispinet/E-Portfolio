@@ -21,6 +21,41 @@
         {% endif %}
     </head>
     <body>
+        {% block nav %}
+        <nav>
+            <ul>
+                <li><a href="{{ path('app_index') }}">{{ 'title_home'|trans }}</a></li>
+                <li><a href="{{ path('app_cv') }}">{{ 'title_cv'|trans }}</a></li>
+
+                {# menu deroulant : un lien par sous-titre (h2) de la page competence #}
+                {% set competence_url = path('app_competence', {_locale: app.request.locale}) %}
+                <li class="nav-dropdown">
+                    {# clic : ouvre la page competence / survol : affiche le menu #}
+                    <a href="{{ competence_url }}" class="nav-dropdown-toggle" aria-haspopup="true">
+                        {{ 'title_competence'|trans }} <span class="nav-caret" aria-hidden="true">▾</span>
+                    </a>
+                    <ul class="nav-dropdown-menu">
+                        {% for ancre in ['administrer', 'connecter', 'programmer'] %}
+                            <li><a href="{{ competence_url }}#{{ ancre }}">{{ ancre|trans }}</a></li>
+                        {% endfor %}
+                    </ul>
+                </li>
+
+                {# bouton de changement de langue : renvoie vers la page courante dans l'autre langue #}
+                {% set route = app.request.attributes.get('_route') %}
+                {% if route %}
+                    {% set autre_langue = app.request.locale == 'fr' ? 'en' : 'fr' %}
+                    {% set params = app.request.attributes.get('_route_params')|default({})|merge({_locale: autre_langue}) %}
+                    <li class="nav-right">
+                        <a href="{{ path(route, params) }}" id="switch-language">
+                            {{ 'switch_language'|trans }}
+                        </a>
+                    </li>
+                {% endif %}
+            </ul>
+        </nav>
+        {% endblock %}
+
         {% block body %}{% endblock %}
     </body>
 </html>

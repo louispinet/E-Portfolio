@@ -1,15 +1,9 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Mon CV{% endblock %}
+{% block title %}{{ title_cv }}{% endblock %}
 
 {% block body %}
-    {# bouton de changement de langue : renvoie vers la meme page dans l'autre langue #}
-    {% set autre_langue = app.request.locale == 'fr' ? 'en' : 'fr' %}
-    <a href="{{ path('app_cv', {_locale: autre_langue}) }}" class="btn btn-outline-primary float-end" id="switch-language">
-        {{ 'switch_language'|trans }}
-    </a>
-
-    <h1>{{ title }}</h1>
+    <h1>{{ title_cv }}</h1>
 
     <p>{{ nom }} : Pinet louis</p>
     <p>{{ adresse }} : 20/22 Rue Follereau Roanne.</p>

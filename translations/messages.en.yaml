@@ -1,5 +1,5 @@
 #differente traduction anglaise pour le cv
-title: My CV
+title_cv: My CV
 nom: name
 adresse: address
 mail: email
@@ -34,3 +34,23 @@ level: B2 level in writing, C1 level in speaking and comprehension.
 duree_mois: "%m% months"
 duree_ans_mois: "%y% years, %m% months"
 switch_language: "🇫🇷 Français"
+
+
+#english translation for the home page
+title_home: Louis PINET - E-Portfolio
+etude: Student in BUT Networks & Telecommunications (R&T) at IUT de Roanne.
+groupe: group B2
+phrase_presentation:
+  - I am a student in the BUT Networks and Telecommunications programme at IUT de Roanne.
+  - Passionate about computing, programming, cybersecurity and networking, I aim to deepen my knowledge in these fields.
+  - I am also involved in various outdoor activities such as sport shooting and ice skating.
+a_propos: About me
+voir_cv: View my CV
+me_contacter: Contact me
+
+
+#english translation for the skills page
+title_competence: Skills
+administrer: Administer networks and the Internet
+connecter: Connect businesses and users
+programmer: Create IT tools and applications for R&T

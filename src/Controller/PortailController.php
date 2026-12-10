@@ -10,10 +10,9 @@ use Symfony\Contracts\Translation\TranslatorInterface; #appel de la traduction
 final class PortailController extends AbstractController
 {
     #[Route('/portail', name: 'app_portail')]
-    public function index(TranslatorInterface $translator): Response{
-        return $this->render('portail/index.html.twig', [
-        'controller_name' => 'PortailController',
-        ]);
+    public function index(): Response{
+        // l'ancienne page de demo a ete remplacee par l'accueil
+        return $this->redirectToRoute('app_index');
     }
     
 
@@ -47,7 +46,7 @@ final class PortailController extends AbstractController
         );
 
         return $this->render('portail/cv.html.twig', [
-            'title' => $translator->trans('title'),
+            'title_cv' => $translator->trans('title_cv'),
             'nom' => $translator->trans('nom'),
             'adresse' => $translator->trans('adresse'),
             'mail' => $translator->trans('mail'),
@@ -83,6 +82,9 @@ final class PortailController extends AbstractController
             'time_tir' => $translator->trans($TirDuration->y === 0 ? 'duree_mois' : 'duree_ans_mois', ['%y%' => $TirDuration->y, '%m%' => $TirDuration->m]),
     
             'time_patinoir' => $translator->trans($PatinoirDuration->y === 0 ? 'duree_mois' : 'duree_ans_mois', ['%y%' => $PatinoirDuration->y, '%m%' => $PatinoirDuration->m]),
+            
+            'title_home' => $translator->trans('title_home'),
+            'title_competence' => $translator->trans('title_competence'),
         ]);
     }
 
@@ -96,11 +98,34 @@ final class PortailController extends AbstractController
     }
 
 
-    #[Route('/portfolio', name: 'app_portfolio')]
-    public function portfolio(TranslatorInterface $translator): Response{
-        return $this->render('portail/portfolio.html.twig', [
-            'title' => 'Mon portfolio',
-            'description' => "mes projets sont variés et nombreus allant de la creation de reseaux aux developpement web. mais egalement du CFA avec l'association hackess"
+    // meme principe que le CV : /index (fr par defaut) ou /index/en
+    #[Route('/index/{_locale}', name: 'app_index', requirements: ['_locale' => 'fr|en'], defaults: ['_locale' => 'fr'])]
+    public function home(TranslatorInterface $translator): Response{
+        return $this->render('portail/index.html.twig', [
+            'title_home' => $translator->trans('title_home'),
+            'etude' => $translator->trans('etude'),
+            'groupe' => $translator->trans('groupe'),
+            // phrase_presentation est une liste dans le YAML : Symfony la range en phrase_presentation.0, .1, .2
+            'phrases_presentation' => array_map(
+                fn (int $i) => $translator->trans('phrase_presentation.'.$i),
+                range(0, 2)
+            ),
+            'voir_cv' => $translator->trans('voir_cv'),
+            'me_contacter' => $translator->trans('me_contacter'),
+            'a_propos' => $translator->trans('a_propos'),
+            'title_cv' => $translator->trans('title_cv'),
+            'title_competence' => $translator->trans('title_competence'),
         ]);
     }
+
+    #[Route('/competence/{_locale}', name: 'app_competence', requirements: ['_locale' => 'fr|en'], defaults: ['_locale' => 'fr'])]
+    public function competence(TranslatorInterface $translator): Response{
+        return $this->render('portail/competence.html.twig', [
+            'title_competence' => $translator->trans('title_competence'),
+            'administer' => $translator->trans('administrer'),
+            'connecter' => $translator->trans('connecter'),
+            'programer' => $translator->trans('programmer'),
+        ]);
+    }
+
 }

@@ -11,3 +11,162 @@ p{
     font-size: 1rem;
     margin-left: 2rem;
 }
+
+nav > ul {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+  background-color: #333;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  position: relative;
+  z-index: 1000;
+}
+
+nav li a {
+  display: block;
+  color: white;
+  padding: 14px 16px;
+  text-decoration: none;
+}
+
+nav li a:hover,
+nav li a:focus {
+  background-color: #111;
+  color: white;
+}
+
+/* element aligne a droite dans la barre de nav (ex : changement de langue) */
+nav li.nav-right {
+  margin-left: auto;
+}
+
+/* ---- menu deroulant (ex : Competence) ---- */
+nav .nav-dropdown {
+  position: relative;
+}
+
+nav .nav-caret {
+  font-size: 0.8em;
+  margin-left: 4px;
+}
+
+nav .nav-dropdown-menu {
+  list-style-type: none;
+  margin: 0;
+  padding: 6px 0;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 320px;
+  background-color: #222;
+  border-radius: 0 0 6px 6px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+  display: none;
+}
+
+nav .nav-dropdown-menu a {
+  padding: 10px 16px;
+  white-space: nowrap;
+}
+
+/* ouvert au survol de la souris, ou au clavier (Tab) quand un lien du menu a le focus */
+nav .nav-dropdown:hover .nav-dropdown-menu,
+nav .nav-dropdown:focus-within .nav-dropdown-menu {
+  display: block;
+}
+
+/* les titres cibles ne sont pas colles en haut de l'ecran apres le saut */
+h2[id] {
+  scroll-margin-top: 20px;
+}
+
+/* =========================================================
+   Page d'accueil (home) - base Bootstrap / Bootswatch Darkly
+   ========================================================= */
+
+/* les regles globales h1/h2/p plus haut ajoutent une marge a gauche :
+   on l'annule dans la page d'accueil, la grille Bootstrap gere l'alignement */
+.home h1,
+.home h2,
+.home p {
+  margin-left: 0;
+}
+
+.home-hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.25rem;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(0, 188, 140, 0.25), transparent 45%),
+    radial-gradient(circle at 85% 80%, rgba(55, 90, 127, 0.55), transparent 50%),
+    var(--bs-dark);
+}
+
+.home-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, var(--bs-success), var(--bs-primary));
+  box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.08);
+}
+
+.home-title {
+  letter-spacing: 0.02em;
+}
+
+.home-subtitle {
+  color: var(--bs-gray-400);
+}
+
+.home-badge {
+  font-size: 0.95rem;
+  padding: 0.5em 1.1em;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.home-btn {
+  min-width: 190px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.home-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.35);
+}
+
+.home-section-title {
+  font-size: 1.75rem;
+  padding-left: 0.75rem;
+  border-left: 4px solid var(--bs-success);
+}
+
+.home-card {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 1rem;
+  background-color: var(--bs-dark);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.home-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--bs-success);
+}
+
+.home-card-number {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--bs-success);
+}
+
+.home-card .card-text {
+  line-height: 1.6;
+}

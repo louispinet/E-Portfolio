@@ -1,5 +1,5 @@
 #differente traduction francaise pour le cv
-title: Mon CV
+title_cv: Mon CV
 nom: nom
 adresse: adresse
 mail: mail
@@ -34,3 +34,23 @@ level: niveau B2 expretion ecrite, niveau C1 oral et comprention.
 duree_mois: "%m% mois"
 duree_ans_mois: "%y% ans, %m% mois"
 switch_language: "🇬🇧 English"
+
+
+#traduction francaise pour la page d'accueil
+title_home: Louis PINET - E-Portfolio
+etude : étudiant en BUT R&T à l'IUT de Roanne.
+groupe: groupe B2
+phrase_presentation: 
+  - Je suis un étudiant en BUT Réseaux et Télécommunications à l'IUT de Roanne, en premiere année, je cherche activement une alternance ou un stage pour l'année prochaine. 
+  - Passionné par l'informatique, la programmation, la cybersécurité et les réseaux, je cherche à approfondir mes connaissances dans ces domaines.
+  - Je suis également impliqué dans diverses activités extérieures telles que le tir sportif et le patinage sur glace.
+a_propos: À propos de moi
+voir_cv: Voir mon CV
+me_contacter: Me contacter
+
+
+#traduction francaise pour la page compétence
+title_competence : Compétence
+administrer: Administrer les réseaux et l'Internet
+connecter: Connecter les entreprises et les usagers
+programmer: Créer des outils et applications informatiques pour les R&T
