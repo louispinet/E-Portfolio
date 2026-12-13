@@ -331,3 +331,22 @@ body > ul > li:last-child {
     border-color: #ccc;
   }
 }
+
+/* ---- 7. Page contact ---- */
+.contact-liste > li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  align-items: baseline;
+}
+
+.contact-libelle {
+  min-width: 6rem;
+  color: var(--texte-doux);
+  font-weight: 600;
+}
+
+.contact-liste a {
+  color: var(--accent);
+  word-break: break-all;
+}

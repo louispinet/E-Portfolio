@@ -1,6 +1,6 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}{{ title_home }}{% endblock %}
+{% block title %}{{ 'title_home'|trans }}{% endblock %}
 
 {% block body %}
 <main class="home container py-5">
@@ -9,16 +9,16 @@
     <section class="home-hero card border-0 shadow-lg mb-5">
         <div class="card-body p-4 p-md-5 text-center">
             <div class="home-avatar mx-auto mb-4" aria-hidden="true">LP</div>
-            <h1 class="home-title display-5 fw-bold mb-2">{{ title_home }}</h1>
-            <p class="home-subtitle lead mb-3">{{ etude }}</p>
-            <span class="badge rounded-pill bg-primary home-badge">{{ groupe }}</span>
+            <h1 class="home-title display-5 fw-bold mb-2">{{ 'title_home'|trans }}</h1>
+            <p class="home-subtitle lead mb-3">{{ 'etude'|trans }}</p>
+            <span class="badge rounded-pill bg-primary home-badge">{{ 'groupe'|trans }}</span>
 
             <div class="d-flex flex-wrap justify-content-center gap-3 mt-4">
                 <a href="{{ path('app_cv', {_locale: app.request.locale}) }}" class="btn btn-success btn-lg home-btn">
-                    {{ voir_cv }}
+                    {{ 'voir_cv'|trans }}
                 </a>
                 <a href="mailto:pinet.louis.pro@gmail.com" class="btn btn-outline-light btn-lg home-btn">
-                    {{ me_contacter }}
+                    {{ 'me_contacter'|trans }}
                 </a>
             </div>
         </div>
@@ -26,14 +26,15 @@
 
     {# texte de presentation #}
     <section class="home-about">
-        <h2 class="home-section-title mb-4">{{ a_propos }}</h2>
+        <h2 class="home-section-title mb-4">{{ 'a_propos'|trans }}</h2>
         <div class="row g-4">
-            {% for phrase in phrases_presentation %}
+            {# phrase_presentation est une liste dans le YAML : phrase_presentation.0, .1, .2 #}
+            {% for i in 0..2 %}
                 <div class="col-12 col-md-4">
                     <div class="card h-100 home-card">
                         <div class="card-body">
                             <span class="home-card-number">0{{ loop.index }}</span>
-                            <p class="card-text mt-2 mb-0">{{ phrase }}</p>
+                            <p class="card-text mt-2 mb-0">{{ ('phrase_presentation.' ~ i)|trans }}</p>
                         </div>
                     </div>
                 </div>

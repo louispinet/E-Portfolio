@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html>
+<html lang="{{ app.request.locale }}">
     <head>
         <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>{% block title %}Welcome!{% endblock %}</title>
         <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>">
         {% block stylesheets %}
@@ -24,11 +25,13 @@
         {% block nav %}
         <nav>
             <ul>
-                <li><a href="{{ path('app_index') }}">{{ 'title_home'|trans }}</a></li>
-                <li><a href="{{ path('app_cv') }}">{{ 'title_cv'|trans }}</a></li>
+                {# chaque lien garde la langue de la page courante #}
+                {% set langue = app.request.locale %}
+                <li><a href="{{ path('app_index', {_locale: langue}) }}">{{ 'title_home'|trans }}</a></li>
+                <li><a href="{{ path('app_cv', {_locale: langue}) }}">{{ 'title_cv'|trans }}</a></li>
 
                 {# menu deroulant : un lien par sous-titre (h2) de la page competence #}
-                {% set competence_url = path('app_competence', {_locale: app.request.locale}) %}
+                {% set competence_url = path('app_competence', {_locale: langue}) %}
                 <li class="nav-dropdown">
                     {# clic : ouvre la page competence / survol : affiche le menu #}
                     <a href="{{ competence_url }}" class="nav-dropdown-toggle" aria-haspopup="true">
@@ -40,6 +43,7 @@
                         {% endfor %}
                     </ul>
                 </li>
+                <li><a href="{{ path('app_contact', {_locale: langue}) }}">{{ 'title_contact'|trans }}</a></li>
 
                 {# bouton de changement de langue : renvoie vers la page courante dans l'autre langue #}
                 {% set route = app.request.attributes.get('_route') %}

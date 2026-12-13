@@ -1,0 +1,30 @@
+{# contenu du CV, partage entre la page web (cv.html.twig) et le PDF (cv_pdf.html.twig) #}
+<h1>{{ 'title_cv'|trans }}</h1>
+
+<p>{{ 'nom'|trans }} : Pinet louis</p>
+<p>{{ 'adresse'|trans }} : 20/22 Rue Follereau Roanne.</p>
+<p>{{ 'mail'|trans }} : <a href="mailto:pinet.louis.pro@gmail.com">pinet.louis.pro@gmail.com</a></p>
+<p>{{ 'tel'|trans }} : <a href="tel:0675961970">06 75 96 19 70</a></p>
+<p>{{ 'date_naissance1'|trans }} : {{ 'date_naissance2'|trans }}</p>
+<p>{{ 'assr2'|trans }}</p>
+
+<h2>{{ 'diplomes'|trans }}:</h2>
+<p>{{ 'brevet'|trans }}</p>
+<p>{{ 'bac'|trans }}</p>
+
+<h2>{{ 'experience_professionnelle'|trans }}:</h2>
+<p>{{ 'MixTelecom'|trans }} : {{ debuts.mixtelecom|duree }}</p>
+<p>{{ 'Hackcess'|trans }} : {{ debuts.hackcess|duree }}</p>
+<p>{{ 'RCC'|trans }} : {{ debuts.rcc_27|duree }}</p>
+
+<h2>{{ 'activites'|trans }}:</h2>
+<p>{{ 'tir'|trans }} : {{ debuts.tir|duree }}</p>
+<p>{{ 'patin'|trans }} : {{ debuts.patinoire|duree }}</p>
+
+<h2>{{ 'centre_interet'|trans }}</h2>
+<p>{{ 'informatique'|trans }}</p>
+<p>{{ 'jeux'|trans }}</p>
+
+<h2>{{ 'langues'|trans }}:</h2>
+<p>{{ 'francais'|trans }}: {{ 'mother_tongue'|trans }}</p>
+<p>{{ 'anglais'|trans }}: {{ 'level'|trans }}</p>

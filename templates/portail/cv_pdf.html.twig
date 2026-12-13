@@ -1,0 +1,22 @@
+{# version PDF du CV : page HTML autonome (sans menu ni Bootstrap) convertie par dompdf #}
+<!DOCTYPE html>
+<html lang="{{ app.request.locale }}">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ 'title_cv'|trans }} - Louis Pinet</title>
+    <style>
+        @page { margin: 1.8cm 2cm; }
+        body { font-family: 'DejaVu Sans', sans-serif; font-size: 10.5pt; color: #222; line-height: 1.4; }
+        h1 { font-size: 22pt; color: #1a4d8f; margin: 0 0 12pt; border-bottom: 2pt solid #1a4d8f; padding-bottom: 4pt; }
+        h2 { font-size: 13pt; color: #1a4d8f; margin: 16pt 0 6pt; }
+        p { margin: 0 0 4pt; }
+        a { color: #222; text-decoration: none; }
+        .pied { position: fixed; bottom: -1cm; left: 0; right: 0; font-size: 8pt; color: #888; text-align: center; }
+    </style>
+</head>
+<body>
+    {{ include('portail/_cv_contenu.html.twig') }}
+
+    <p class="pied">{{ 'cv_genere_le'|trans({'%date%': 'now'|date('d/m/Y')}) }}</p>
+</body>
+</html>

@@ -1,35 +1,14 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}{{ title_cv }}{% endblock %}
+{% block title %}{{ 'title_cv'|trans }}{% endblock %}
 
 {% block body %}
-    <h1>{{ title_cv }}</h1>
+    {# le PDF est genere a chaque clic, dans la langue de la page #}
+    <p class="cv-download">
+        <a href="{{ path('app_cv_pdf', {_locale: app.request.locale}) }}" id="download-cv" class="btn btn-success" download>
+            {{ 'telecharger_cv'|trans }}
+        </a>
+    </p>
 
-    <p>{{ nom }} : Pinet louis</p>
-    <p>{{ adresse }} : 20/22 Rue Follereau Roanne.</p>
-    <p>{{ mail }} : <a href="mailto:pinet.louis.pro@gmail.com">pinet.louis.pro@gmail.com</a></p>
-    <p>{{ tel }} : <a href="tel:0675961970">06 75 96 19 70</a></p>
-    <p>{{ date_naissance1 }} : {{ date_naissance2 }}</p>
-    <p>{{ assr2 }}</p>
-
-    <h2>{{ diplomes }}:</h2>
-    <p>{{ brevet }}</p>
-    <p>{{ bac }}</p>
-
-    <h2>{{ experience_professionnelle }}:</h2>
-    <p>{{ mixtelecom }} : {{ time_MixTelecom }}</p>
-    <p>{{ hackcess }} : {{ time_Hackcess }}</p>
-    <p>{{ rcc_27 }} : {{ time_RCC_27 }}</p>
-
-    <h2>{{ activites }}:</h2>
-    <p>{{ tir }} : {{ time_tir }}</p>
-    <p>{{ patin }} : {{ time_patinoir }}</p>
-
-    <h2>{{ centre_interet }}</h2>
-    <p>{{ informatique }}</p>
-    <p>{{ jeux }}</p>
-
-    <h2>{{ langues }}:</h2>
-    <p>{{ francais }}: {{ mother_tongue }}</p>
-    <p>{{ anglais }}: {{ level }}</p>
+    {{ include('portail/_cv_contenu.html.twig') }}
 {% endblock %}
