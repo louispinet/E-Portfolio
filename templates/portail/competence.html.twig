@@ -3,12 +3,35 @@
 {% block title %}{{ 'title_competence'|trans }}{% endblock %}
 
 {% block body %}
-<h1>{{ title_competence }}</h1>
+<h1>{{ 'title_competence'|trans }}</h1>
 
-<h2 id="administrer">{{ administer }}</h2>
-<h2 id="connecter">{{ connecter }}</h2>
-<h2 id="programmer">{{ programer }}</h2>
+{# pour ajouter une photo : la mettre dans assets/images/ puis, dans la section voulue :
+   <img src="{{ asset('images/ma-photo.jpg') }}" alt="description"> #}
 
+<h2 id="administrer">{{ 'administrer'|trans }}</h2>
+<ul>
+    <li>{{ 'A1'|trans }}</li>
+    <li>{{ 'A2'|trans }}</li>
+    <li>{{ 'A3'|trans }}</li>
+</ul>
+<section class="competence-photos" aria-labelledby="administrer">
+    {# photos : administrer #}
+</section>
 
+<h2 id="connecter">{{ 'connecter'|trans }}</h2>
+<section class="competence-photos" aria-labelledby="connecter">
+    {# photos : connecter #}
+</section>
+
+<h2 id="programmer">{{ 'programmer'|trans }}</h2>
+<ul>
+    <li>{{ 'P1'|trans }}</li>
+    <li>{{ 'P2'|trans }}</li>
+    <li>{{ 'P3'|trans }}</li>
+    <li>{{ 'P4'|trans }}</li>
+</ul>
+<section class="competence-photos" aria-labelledby="programmer">
+    {# photos : programmer #}
+</section>
 
 {% endblock %}

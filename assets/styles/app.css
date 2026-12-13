@@ -1,140 +1,248 @@
-h1{
-    margin-left: 2rem;
+/* =========================================================
+   Style du portfolio, par-dessus Bootstrap / Bootswatch Darkly
+
+   1. Variables
+   2. Base (titres, textes, liens)
+   3. Barre de navigation
+   4. Pages simples (CV, contact, competences)
+   5. Page competences : photos
+   6. Page d'accueil
+   7. Petits ecrans, animations, impression
+   ========================================================= */
+
+
+/* ---- 1. Variables ---- */
+:root {
+  --accent: #00bc8c;
+  --fond-nav: #191919;
+  --fond-carte: #2b2b2b;
+  --bordure: rgba(255, 255, 255, 0.1);
+  --texte-doux: rgba(255, 255, 255, 0.75);
+  --arrondi: 0.875rem;
+  --largeur-page: 60rem;
 }
 
-h2{
-    font-size: 2rem;
-    margin-left: 2rem;
+
+/* ---- 2. Base ---- */
+body {
+  min-height: 100vh;
+  padding-bottom: 4rem;
+  line-height: 1.6;
 }
 
-p{
-    font-size: 1rem;
-    margin-left: 2rem;
+h1,
+h2 {
+  text-wrap: balance;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* le menu reste en haut de l'ecran : il ne doit pas cacher le titre vise par une ancre */
+h2[id] {
+  scroll-margin-top: 5rem;
+}
+
+
+/* ---- 3. Barre de navigation ---- */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background-color: var(--fond-nav);
+  border-bottom: 1px solid var(--bordure);
+}
+
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
 nav > ul {
-  list-style-type: none;
-  margin: 0;
-  padding: 0;
-  background-color: #333;
   display: flex;
   flex-wrap: wrap;
   align-items: stretch;
-  position: relative;
-  z-index: 1000;
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 0 1rem;
 }
 
 nav li a {
   display: block;
-  color: white;
-  padding: 14px 16px;
+  padding: 1rem;
+  color: var(--texte-doux);
   text-decoration: none;
+  transition: color 0.15s ease, background-color 0.15s ease;
 }
 
 nav li a:hover,
-nav li a:focus {
-  background-color: #111;
-  color: white;
+nav li a:focus-visible {
+  color: #fff;
+  background-color: rgba(255, 255, 255, 0.06);
 }
 
-/* element aligne a droite dans la barre de nav (ex : changement de langue) */
-nav li.nav-right {
+nav li a:focus-visible {
+  outline-offset: -2px;
+}
+
+/* nom du site */
+nav > ul > li:first-child > a {
+  color: #fff;
+  font-weight: 700;
+}
+
+/* changement de langue, a droite */
+nav .nav-right {
   margin-left: auto;
 }
 
-/* ---- menu deroulant (ex : Competence) ---- */
+/* menu deroulant : ouvert au survol ou au clavier (Tab) */
 nav .nav-dropdown {
   position: relative;
 }
 
 nav .nav-caret {
+  margin-left: 0.25rem;
   font-size: 0.8em;
-  margin-left: 4px;
 }
 
 nav .nav-dropdown-menu {
-  list-style-type: none;
-  margin: 0;
-  padding: 6px 0;
+  display: none;
   position: absolute;
   top: 100%;
   left: 0;
-  min-width: 320px;
-  background-color: #222;
-  border-radius: 0 0 6px 6px;
-  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
-  display: none;
+  width: max-content;
+  max-width: 24rem;
+  padding: 0.375rem 0;
+  background-color: var(--fond-nav);
+  border: 1px solid var(--bordure);
+  border-radius: 0 0 var(--arrondi) var(--arrondi);
+  box-shadow: 0 0.75rem 1.5rem rgba(0, 0, 0, 0.45);
 }
 
 nav .nav-dropdown-menu a {
-  padding: 10px 16px;
-  white-space: nowrap;
+  padding: 0.625rem 1rem;
 }
 
-/* ouvert au survol de la souris, ou au clavier (Tab) quand un lien du menu a le focus */
 nav .nav-dropdown:hover .nav-dropdown-menu,
 nav .nav-dropdown:focus-within .nav-dropdown-menu {
   display: block;
 }
 
-/* les titres cibles ne sont pas colles en haut de l'ecran apres le saut */
-h2[id] {
-  scroll-margin-top: 20px;
+
+/* ---- 4. Pages simples : contenu pose directement dans <body> ---- */
+
+/* colonne centree */
+body > :is(h1, h2, p, ul, section) {
+  width: min(var(--largeur-page), 100% - 2.5rem);
+  margin-inline: auto;
 }
 
-/* =========================================================
-   Page d'accueil (home) - base Bootstrap / Bootswatch Darkly
-   ========================================================= */
-
-/* les regles globales h1/h2/p plus haut ajoutent une marge a gauche :
-   on l'annule dans la page d'accueil, la grille Bootstrap gere l'alignement */
-.home h1,
-.home h2,
-.home p {
-  margin-left: 0;
+body > h1 {
+  margin-block: 3rem 1.5rem;
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 700;
 }
 
+body > h2 {
+  margin-block: 2.5rem 1rem;
+  padding-left: 0.75rem;
+  border-left: 4px solid var(--accent);
+  font-size: 1.5rem;
+}
+
+/* les paragraphes (ou les points d'une liste) qui se suivent forment un seul bloc */
+body > ul {
+  margin-block: 0;
+  padding: 0;
+  list-style: none;
+}
+
+body > p,
+body > ul > li {
+  margin-block: 0;
+  padding: 0.875rem 1.25rem;
+  background-color: var(--fond-carte);
+  border: 1px solid var(--bordure);
+  border-top-width: 0;
+  overflow-wrap: anywhere;
+}
+
+body > :is(h1, h2) + p,
+body > ul > li:first-child {
+  border-top-width: 1px;
+  border-top-left-radius: var(--arrondi);
+  border-top-right-radius: var(--arrondi);
+}
+
+body > p:not(:has(+ p)),
+body > ul > li:last-child {
+  border-bottom-left-radius: var(--arrondi);
+  border-bottom-right-radius: var(--arrondi);
+}
+
+
+/* ---- 5. Page competences : emplacement des photos ---- */
+.competence-photos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(16rem, 100%), 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+/* cadre visible tant qu'aucune photo n'est ajoutee */
+.competence-photos:not(:has(img)) {
+  min-height: 12rem;
+  border: 2px dashed rgba(255, 255, 255, 0.25);
+  border-radius: var(--arrondi);
+}
+
+.competence-photos img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--arrondi);
+}
+
+
+/* ---- 6. Page d'accueil ---- */
 .home-hero {
-  position: relative;
   overflow: hidden;
   border-radius: 1.25rem;
   background:
     radial-gradient(circle at 15% 20%, rgba(0, 188, 140, 0.25), transparent 45%),
     radial-gradient(circle at 85% 80%, rgba(55, 90, 127, 0.55), transparent 50%),
-    var(--bs-dark);
+    var(--fond-carte);
 }
 
 .home-avatar {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 110px;
-  height: 110px;
+  width: 7rem;
+  height: 7rem;
   border-radius: 50%;
   font-size: 2.5rem;
   font-weight: 700;
   color: #fff;
-  background: linear-gradient(135deg, var(--bs-success), var(--bs-primary));
+  background: linear-gradient(135deg, var(--accent), var(--bs-primary));
   box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.08);
 }
 
-.home-title {
-  letter-spacing: 0.02em;
-}
-
 .home-subtitle {
-  color: var(--bs-gray-400);
+  color: var(--texte-doux);
 }
 
 .home-badge {
-  font-size: 0.95rem;
   padding: 0.5em 1.1em;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  font-size: 0.95rem;
 }
 
 .home-btn {
-  min-width: 190px;
+  min-width: 12rem;
   transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
@@ -143,30 +251,83 @@ h2[id] {
   box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.35);
 }
 
+/* texte fonce : le blanc est peu lisible sur le vert */
+.home-btn.btn-success {
+  --bs-btn-color: #10241e;
+  --bs-btn-hover-color: #10241e;
+  --bs-btn-active-color: #10241e;
+  --bs-btn-hover-bg: #1fd3a3;
+}
+
 .home-section-title {
-  font-size: 1.75rem;
   padding-left: 0.75rem;
-  border-left: 4px solid var(--bs-success);
+  border-left: 4px solid var(--accent);
+  font-size: 1.5rem;
 }
 
 .home-card {
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 1rem;
-  background-color: var(--bs-dark);
+  border: 1px solid var(--bordure);
+  border-radius: var(--arrondi);
+  background-color: var(--fond-carte);
   transition: transform 0.2s ease, border-color 0.2s ease;
 }
 
 .home-card:hover {
   transform: translateY(-4px);
-  border-color: var(--bs-success);
+  border-color: var(--accent);
 }
 
 .home-card-number {
   font-size: 1.5rem;
   font-weight: 700;
-  color: var(--bs-success);
+  color: var(--accent);
 }
 
-.home-card .card-text {
-  line-height: 1.6;
+
+/* ---- 7. Petits ecrans, animations, impression ---- */
+@media (max-width: 40rem) {
+  nav > ul {
+    padding: 0 0.25rem;
+  }
+
+  nav li a {
+    padding: 0.75rem;
+  }
+
+  /* le menu deroulant prend toute la largeur de l'ecran */
+  nav .nav-dropdown {
+    position: static;
+  }
+
+  nav .nav-dropdown-menu {
+    width: 100%;
+    max-width: none;
+  }
+
+  h2[id] {
+    scroll-margin-top: 8rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}
+
+/* CV imprime : fond blanc, sans menu */
+@media print {
+  nav {
+    display: none;
+  }
+
+  body,
+  body > p,
+  body > ul > li {
+    color: #000;
+    background: #fff;
+    border-color: #ccc;
+  }
 }

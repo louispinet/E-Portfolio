@@ -35,4 +35,28 @@ final class CompetenceControllerTest extends WebTestCase
         self::assertSame('/competence/en#administrer', $lien->attr('href'));
         self::assertSame('Administer networks and the Internet', trim($lien->text()));
     }
+
+    public function testEachCompetenceHasPhotoSection(): void
+    {
+        $client = static::createClient();
+
+        foreach (['/competence', '/competence/en'] as $url) {
+            $client->request('GET', $url);
+
+            self::assertResponseIsSuccessful();
+            self::assertSelectorCount(3, 'section.competence-photos');
+        }
+
+        self::assertSelectorTextContains('h2 + ul li', 'Wireshark');
+    }
+
+    public function testFrenchSkillsAreSpelledCorrectly(): void
+    {
+        $client = static::createClient();
+        $client->request('GET', '/competence');
+
+        self::assertSelectorTextContains('#programmer + ul', 'Je maîtrise GitHub et les outils collaboratifs.');
+        self::assertSelectorTextContains('#programmer + ul', 'Je peux créer des bases de données en SQL');
+        self::assertSelectorTextContains('#administrer + ul', "notamment le codage de l'information");
+    }
 }

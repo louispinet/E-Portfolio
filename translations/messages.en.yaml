@@ -1,4 +1,4 @@
-#differente traduction anglaise pour le cv
+#english translation for the CV
 title_cv: My CV
 nom: name
 adresse: address
@@ -9,7 +9,7 @@ date_naissance2: 15/11/2008 in Vichy
 assr2: holder of the ASSR 2 and PSC1 (first aid) certificates
 
 diplomes: Diplomas
-brevet: Brevet des collèges (middle school diploma) obtained in 2023, Jean-Baptiste Defilles middle school, Bellenave.
+brevet: Brevet des collèges (middle school diploma) obtained in 2023, Jean-Baptiste Desfilhes middle school, Bellenaves.
 bac: French general Baccalauréat obtained in 2026, majoring in Computer Science (NSI) and Theatre. Madame de Staël high school, Montluçon.
 
 experience_professionnelle: Work experience
@@ -17,9 +17,9 @@ MixTelecom: Network technician and founder of MixTelecom SAS, August 2025 - pres
 Hackcess: Member of Hackcess - student cybersecurity association, October 2026 - present
 RCC: Organiser of RCC'27 (Roanne Cyber Challenge 2027), October 2026 - present
 
-activites: Outdoor activities
-tir: Sport shooting, October 2026 - present, i.e.
-patin: Ice skating and ice hockey, October 2026 - present, i.e.
+activites: Extracurricular activities
+tir: Sport shooting, September 2026 - present, i.e.
+patin: Ice skating and ice hockey, September 2026 - present, i.e.
 
 centre_interet: Interests
 informatique: Computing, programming, cybersecurity and networking.
@@ -39,11 +39,11 @@ switch_language: "🇫🇷 Français"
 #english translation for the home page
 title_home: Louis PINET - E-Portfolio
 etude: Student in BUT Networks & Telecommunications (R&T) at IUT de Roanne.
-groupe: group B2
+groupe: Group B2
 phrase_presentation:
-  - I am a student in the BUT Networks and Telecommunications programme at IUT de Roanne.
+  - I am a first-year student in the BUT Networks and Telecommunications programme at IUT de Roanne, actively looking for an apprenticeship or internship for next year.
   - Passionate about computing, programming, cybersecurity and networking, I aim to deepen my knowledge in these fields.
-  - I am also involved in various outdoor activities such as sport shooting and ice skating.
+  - I am also involved in various extracurricular activities such as sport shooting and ice skating.
 a_propos: About me
 voir_cv: View my CV
 me_contacter: Contact me
@@ -52,5 +52,31 @@ me_contacter: Contact me
 #english translation for the skills page
 title_competence: Skills
 administrer: Administer networks and the Internet
+A1: "Understand Internet networks and data, in particular how information is encoded, using Wireshark or Python programs."
+A2: "Configure a local area network: switches and routers, and DHCP, DNS and TFTP servers."
+A3: "Install a client workstation while explaining the procedure followed, and master operating systems such as Windows and Linux in order to administer workstations."
 connecter: Connect businesses and users
-programmer: Create IT tools and applications for R&T
+#not in the French version yet
+#C1: "Measure and analyse signals to characterise a simple transmission system, drawing on the mathematical modelling of how it works."
+#C2: "Select and deploy transmission media."
+#C3: "Connect and commission IP telephony (VoIP) systems."
+#C4: "Communicate with a client or colleague, adapting register and language to the audience."
+programmer: Create IT tools and applications
+P1: "I am proficient with GitHub and collaborative tools."
+P2: "I use VS Code to program in Python, HTML and CSS. I am learning C and PHP."
+P3: "I can turn a given algorithm into a program and justify my choices."
+P4: "I can create SQL databases, then use and manipulate them in my Python programs."
+
+
+#english translation for the PDF CV download
+telecharger_cv: "📄 Download my CV (PDF)"
+cv_genere_le: "CV generated on %date% - Louis Pinet"
+
+
+#english translation for the contact page
+title_contact: Contact
+contact_texte: "You can reach me or find me in one of the following:"
+linkedin: LinkedIn
+github: GitHub
+site_mixtelecom: MixTelecom
+site_mixheberg: MixHeberg
