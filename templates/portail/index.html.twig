@@ -17,7 +17,7 @@
                 <a href="{{ path('app_cv', {_locale: app.request.locale}) }}" class="btn btn-success btn-lg home-btn">
                     {{ 'voir_cv'|trans }}
                 </a>
-                <a href="mailto:pinet.louis.pro@gmail.com" class="btn btn-outline-light btn-lg home-btn">
+                <a href="{{ path('app_contact', {_locale: app.request.locale}) }}" class="btn btn-outline-light btn-lg home-btn" id="home-contact">
                     {{ 'me_contacter'|trans }}
                 </a>
             </div>

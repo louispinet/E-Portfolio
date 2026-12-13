@@ -34,6 +34,33 @@ final class HomeControllerTest extends WebTestCase
         self::assertSame('/cv/en', $crawler->selectLink('View my CV')->attr('href'));
     }
 
+    public function testContactButtonOpensContactPageInCurrentLanguage(): void
+    {
+        $client = static::createClient();
+
+        foreach (['/index' => '/contact', '/index/en' => '/contact/en'] as $accueil => $contact) {
+            $crawler = $client->request('GET', $accueil);
+            $client->click($crawler->filter('#home-contact')->link());
+
+            self::assertResponseIsSuccessful();
+            self::assertSame($contact, $client->getRequest()->getPathInfo());
+        }
+    }
+
+    public function testFaviconIsTheLpLogo(): void
+    {
+        $client = static::createClient();
+        $crawler = $client->request('GET', '/index');
+
+        $href = $crawler->filter('link[rel="icon"]')->attr('href');
+        self::assertMatchesRegularExpression('#^/assets/images/favicon-[\w-]+\.svg$#', $href);
+
+        // le fichier est bien servi par AssetMapper et contient les initiales
+        $client->request('GET', $href);
+        self::assertResponseIsSuccessful();
+        self::assertStringContainsString('>LP</text>', (string) $client->getInternalResponse()->getContent());
+    }
+
     public function testPortailRedirectsToHome(): void
     {
         $client = static::createClient();
