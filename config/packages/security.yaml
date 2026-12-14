@@ -5,7 +5,9 @@ security:
 
     # https://symfony.com/doc/current/security.html#loading-the-user-the-user-provider
     providers:
-        users_in_memory: { memory: null }
+        # pas de base de donnees : le visiteur inscrit est garde dans la session (voir src/Security/)
+        visiteurs:
+            id: App\Security\VisiteurUserProvider
 
     firewalls:
         dev:
@@ -14,10 +16,17 @@ security:
             security: false
         main:
             lazy: true
-            provider: users_in_memory
+            provider: visiteurs
 
-            # Activate different ways to authenticate:
-            # https://symfony.com/doc/current/security.html#the-firewall
+            # connexion par le formulaire d'inscription (InscriptionController + Security::login)
+            # et redirection vers ce formulaire quand le CV en PDF est demande sans inscription
+            custom_authenticators:
+                - App\Security\InscriptionAuthenticator
+            entry_point: App\Security\InscriptionAuthenticator
+
+            logout:
+                path: /deconnexion
+                target: app_racine
 
             # https://symfony.com/doc/current/security/impersonating_user.html
             # switch_user: true

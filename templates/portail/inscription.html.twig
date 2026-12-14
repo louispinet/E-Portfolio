@@ -1,0 +1,30 @@
+{% extends 'base.html.twig' %}
+
+{# champs, erreurs et case a cocher au style Bootstrap (donc Bootswatch) #}
+{% form_theme form 'bootstrap_5_layout.html.twig' %}
+
+{% block title %}{{ 'inscription.titre'|trans }}{% endblock %}
+
+{% block body %}
+<h1>{{ 'inscription.titre'|trans }}</h1>
+
+<p>{{ 'inscription.intro'|trans }}</p>
+
+<section class="inscription card border-0 shadow-lg">
+    <div class="card-body p-4 p-md-5">
+        {{ form_start(form, {attr: {novalidate: 'novalidate', id: 'form-inscription'}}) }}
+            <div class="row g-3">
+                <div class="col-md-6">{{ form_row(form.prenom) }}</div>
+                <div class="col-md-6">{{ form_row(form.nom) }}</div>
+            </div>
+            {{ form_row(form.email) }}
+            {{ form_row(form.organisation) }}
+            {{ form_row(form.consentement) }}
+            {{ form_row(form.envoyer) }}
+        {{ form_end(form) }}
+
+        {# rien n'est enregistre en base : on le dit clairement au visiteur #}
+        <p class="inscription-note mb-0">{{ 'inscription.note'|trans }}</p>
+    </div>
+</section>
+{% endblock %}

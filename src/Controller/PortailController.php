@@ -10,6 +10,7 @@ use Symfony\Component\HttpFoundation\HeaderUtils;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 // les textes sont traduits directement dans les templates avec le filtre |trans :
 // le controleur ne passe plus que les donnees qui ne sont pas du texte.
@@ -51,7 +52,9 @@ final class PortailController extends AbstractController
     }
 
     // PDF genere a chaque demande a partir du meme contenu que la page CV
+    // reserve aux visiteurs inscrits : sinon redirection vers le formulaire (InscriptionAuthenticator::start)
     #[Route('/cv/{_locale}/pdf', name: 'app_cv_pdf', requirements: ['_locale' => 'fr|en'], defaults: ['_locale' => 'fr'])]
+    #[IsGranted('ROLE_VISITEUR')]
     public function cvPdf(Request $request, CvPdfGenerator $generateur): Response
     {
         $html = $this->renderView('portail/cv_pdf.html.twig', ['debuts' => $this->debutsCv()]);

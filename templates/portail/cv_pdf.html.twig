@@ -13,11 +13,21 @@
         h2 { font-size: 13pt; color: #1a4d8f; margin: 16pt 0 6pt; }
         p { margin: 0 0 4pt; }
         a { color: #222; text-decoration: none; }
+        .remis-a { margin-top: 14pt; font-size: 8.5pt; color: #666; font-style: italic; }
         .pied { position: fixed; bottom: -1cm; left: 0; right: 0; font-size: 8pt; color: #888; text-align: center; }
     </style>
 </head>
 <body>
     {{ include('portail/_cv_contenu.html.twig') }}
+
+    {# CV personnalise pour le visiteur inscrit #}
+    {% if app.user %}
+        <p class="remis-a">
+            {{ 'inscription.pdf_remis_a'|trans({
+                '%visiteur%': app.user.prenom ~ ' ' ~ app.user.nom ~ (app.user.organisation ? ' (' ~ app.user.organisation ~ ')' : ''),
+            }) }}
+        </p>
+    {% endif %}
 
     <p class="pied">
         {{ 'footer_copyright'|trans({'%annee%': 'now'|date('Y')}) }} - CC BY-NC-ND 4.0 -

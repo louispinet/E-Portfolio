@@ -478,3 +478,25 @@ body > ul > li:last-child {
   object-fit: contain;
   padding: 1.5rem;
 }
+
+/* ---- 12. Inscription avant le telechargement du CV ---- */
+.inscription {
+  margin-top: 1.5rem;
+  border-radius: 1.25rem;
+  background-color: var(--fond-carte);
+}
+
+.inscription-note {
+  margin-top: 1.25rem;
+  font-size: 0.875rem;
+  color: var(--texte-doux);
+}
+
+.cv-visiteur {
+  margin-left: 1rem;
+  color: var(--texte-doux);
+}
+
+.cv-visiteur a {
+  color: var(--accent);
+}

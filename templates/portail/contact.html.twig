@@ -23,10 +23,6 @@
     {% endfor %}
 </ul>
 
-{# meme PDF que sur la page CV, genere a chaque clic dans la langue de la page #}
-<p class="cv-download">
-    <a href="{{ path('app_cv_pdf', {_locale: app.request.locale}) }}" id="download-cv" class="btn btn-success" download>
-        {{ 'telecharger_cv'|trans }}
-    </a>
-</p>
+{# meme bouton que sur la page CV : PDF apres inscription #}
+{{ include('portail/_bouton_cv.html.twig') }}
 {% endblock %}

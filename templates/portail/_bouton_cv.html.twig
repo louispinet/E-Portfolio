@@ -1,0 +1,23 @@
+{# bouton du CV en PDF, partage entre la page CV et la page contact.
+   Visiteur inscrit (ROLE_VISITEUR) : telechargement direct.
+   Sinon : lien vers le formulaire d'inscription (pas d'attribut "download", sinon le
+   navigateur enregistrerait la page du formulaire comme fichier). #}
+{% for message in app.flashes('success') %}
+    <p class="alert alert-success cv-flash" role="status">{{ message|trans({'%prenom%': app.user.prenom ?? ''}) }}</p>
+{% endfor %}
+
+<p class="cv-download">
+    {% if is_granted('ROLE_VISITEUR') %}
+        <a href="{{ path('app_cv_pdf', {_locale: app.request.locale}) }}" id="download-cv" class="btn btn-success" download>
+            {{ 'telecharger_cv'|trans }}
+        </a>
+        <span class="cv-visiteur">
+            {{ 'inscription.connecte'|trans({'%prenom%': app.user.prenom}) }}
+            · <a href="{{ path('_logout_main') }}" id="deconnexion">{{ 'inscription.deconnexion'|trans }}</a>
+        </span>
+    {% else %}
+        <a href="{{ path('app_inscription', {_locale: app.request.locale}) }}" id="inscription-cv" class="btn btn-success">
+            {{ 'inscription.bouton'|trans }}
+        </a>
+    {% endif %}
+</p>

@@ -1,0 +1,7 @@
+# error messages for the sign-up form (src/Form/Model/Inscription.php)
+inscription:
+  prenom_vide: Please enter your first name.
+  nom_vide: Please enter your last name.
+  email_vide: Please enter your email address.
+  email_invalide: This email address is not valid.
+  consentement_requis: You must agree to access the CV.

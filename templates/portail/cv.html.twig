@@ -3,12 +3,8 @@
 {% block title %}{{ 'title_cv'|trans }}{% endblock %}
 
 {% block body %}
-    {# le PDF est genere a chaque clic, dans la langue de la page #}
-    <p class="cv-download">
-        <a href="{{ path('app_cv_pdf', {_locale: app.request.locale}) }}" id="download-cv" class="btn btn-success" download>
-            {{ 'telecharger_cv'|trans }}
-        </a>
-    </p>
+    {# le PDF est genere a chaque clic, dans la langue de la page, apres inscription #}
+    {{ include('portail/_bouton_cv.html.twig') }}
 
     {{ include('portail/_cv_contenu.html.twig') }}
 {% endblock %}

@@ -97,8 +97,8 @@ final class LanguageTest extends WebTestCase
         $client->request('GET', '/contact/en');
         self::assertSelectorTextContains('main, body', 'You can reach me');
         self::assertSelectorTextContains('#contact-linkedin', 'LinkedIn');
-        // le bouton du CV PDF est aussi sur la page contact, dans la langue de la page
-        self::assertSelectorExists('#download-cv[href="/cv/en/pdf"]');
+        // le bouton du CV est aussi sur la page contact, dans la langue de la page (inscription d'abord)
+        self::assertSelectorExists('#inscription-cv[href="/inscription/en"]');
         self::assertSelectorTextContains('#switch-language', 'Français');
     }
 }

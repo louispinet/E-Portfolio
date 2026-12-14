@@ -122,3 +122,21 @@ plus_hackcess: "Hackcess, l'association étudiante de cybersécurité."
 plus_rcc: "L'organisation du RCC'27, le Roanne Cyber Challenge 2027."
 plus_metier: "Devenir administrateur réseaux."
 plus_alternance: "Trouver une alternance ou un stage pour l'année prochaine."
+
+
+#traduction française pour l'inscription avant le téléchargement du CV
+inscription:
+  titre: Télécharger mon CV
+  intro: "Pour télécharger mon CV en PDF, merci de vous présenter en quelques secondes."
+  prenom: Prénom
+  nom: Nom
+  email: Adresse e-mail
+  organisation: Entreprise ou école (facultatif)
+  consentement: "J'accepte que ces informations servent à personnaliser le CV pendant ma visite."
+  envoyer: Accéder au CV
+  note: "Aucune base de données : vos informations restent uniquement dans votre session et sont effacées à la déconnexion."
+  bouton: "📄 S'inscrire pour télécharger mon CV"
+  merci: "Merci %prenom%, vous pouvez maintenant télécharger mon CV."
+  connecte: "Connecté(e) : %prenom%"
+  deconnexion: Se déconnecter
+  pdf_remis_a: "CV remis à %visiteur%"

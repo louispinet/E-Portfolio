@@ -128,3 +128,21 @@ plus_hackcess: "Hackcess, the student cybersecurity association."
 plus_rcc: "Organising RCC'27, the Roanne Cyber Challenge 2027."
 plus_metier: "Becoming a network administrator."
 plus_alternance: "Finding an apprenticeship or internship for next year."
+
+
+#english translation for the sign-up before downloading the CV
+inscription:
+  titre: Download my CV
+  intro: "To download my CV as a PDF, please take a few seconds to introduce yourself."
+  prenom: First name
+  nom: Last name
+  email: Email address
+  organisation: Company or school (optional)
+  consentement: "I agree that this information is used to personalise the CV during my visit."
+  envoyer: Get the CV
+  note: "No database: your information is only kept in your session and is deleted when you log out."
+  bouton: "📄 Sign up to download my CV"
+  merci: "Thank you %prenom%, you can now download my CV."
+  connecte: "Signed in: %prenom%"
+  deconnexion: Log out
+  pdf_remis_a: "CV provided to %visiteur%"

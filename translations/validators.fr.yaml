@@ -1,0 +1,7 @@
+# messages d'erreur du formulaire d'inscription (src/Form/Model/Inscription.php)
+inscription:
+  prenom_vide: Merci d'indiquer votre prénom.
+  nom_vide: Merci d'indiquer votre nom.
+  email_vide: Merci d'indiquer votre adresse e-mail.
+  email_invalide: Cette adresse e-mail n'est pas valide.
+  consentement_requis: Vous devez accepter pour accéder au CV.
