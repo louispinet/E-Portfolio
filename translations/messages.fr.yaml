@@ -8,14 +8,23 @@ date_naissance1: date et lieu de naissance
 date_naissance2: 15/11/2008 à Vichy
 assr2: Titulaire de l'ASSR 2 et du PSC1
 
-diplomes: Diplômes
+cv_poste_label: Poste visé
+cv_poste: Administrateur réseaux
+
+formations: Formations
+but: BUT Réseaux et Télécommunications (R&T), IUT de Roanne, depuis septembre 2026.
 brevet: Brevet des collèges obtenu en 2023, collège Jean-Baptiste Desfilhes, Bellenaves.
 bac: Baccalauréat général obtenu en 2026, spécialités NSI et Théâtre, lycée Madame de Staël, Montluçon.
 
-experience_professionnelle: Expérience professionnelle
+experience_professionnelle: Expériences Professionnelles
 MixTelecom: Technicien réseaux et fondateur de MixTelecom SAS, août 2025 - aujourd'hui
 Hackcess: Membre de Hackcess - association étudiante de cybersécurité, octobre 2026 - aujourd'hui
 RCC: Organisateur du RCC'27 (Roanne Cyber Challenge 2027), octobre 2026 - aujourd'hui
+
+cv_comp_reseaux: "Réseaux : configuration de switchs et de routeurs, serveurs DHCP, DNS et TFTP, analyse de trames avec Wireshark."
+cv_comp_systemes: "Systèmes : installation et administration de postes Windows et Linux."
+cv_comp_programmation: "Programmation : Python, SQL, HTML et CSS (en cours d'apprentissage : C et PHP)."
+cv_comp_outils: "Outils : Git, GitHub et VS Code."
 
 activites: Activités extérieures
 tir: Tir sportif, septembre 2026 - aujourd'hui, soit
@@ -74,3 +83,10 @@ linkedin: LinkedIn
 github: GitHub
 site_mixtelecom: MixTelecom
 site_mixheberg: MixHeberg
+
+
+#traduction française pour le pied de page (toutes les pages)
+footer_copyright: "© %annee% Louis Pinet"
+footer_licence: "Sauf mention contraire, le contenu de ce site est mis à disposition selon les termes de la licence"
+footer_licence_nom: "Creative Commons Attribution - Pas d'Utilisation Commerciale - Pas de Modification 4.0 International (CC BY-NC-ND 4.0)"
+footer_licence_url: "https://creativecommons.org/licenses/by-nc-nd/4.0/deed.fr"

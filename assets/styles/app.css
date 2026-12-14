@@ -26,7 +26,6 @@
 /* ---- 2. Base ---- */
 body {
   min-height: 100vh;
-  padding-bottom: 4rem;
   line-height: 1.6;
 }
 
@@ -136,7 +135,7 @@ nav .nav-dropdown:focus-within .nav-dropdown-menu {
 /* ---- 4. Pages simples : contenu pose directement dans <body> ---- */
 
 /* colonne centree */
-body > :is(h1, h2, p, ul, section) {
+body > :is(h1, h2, p, ul, section, header) {
   width: min(var(--largeur-page), 100% - 2.5rem);
   margin-inline: auto;
 }
@@ -171,7 +170,7 @@ body > ul > li {
   overflow-wrap: anywhere;
 }
 
-body > :is(h1, h2) + p,
+body > :is(h1, h2, header) + p,
 body > ul > li:first-child {
   border-top-width: 1px;
   border-top-left-radius: var(--arrondi);
@@ -325,10 +324,16 @@ body > ul > li:last-child {
 
   body,
   body > p,
-  body > ul > li {
+  body > ul > li,
+  .site-footer {
     color: #000;
     background: #fff;
     border-color: #ccc;
+  }
+
+  .cv-poste,
+  .site-footer a {
+    color: #000;
   }
 }
 
@@ -349,4 +354,39 @@ body > ul > li:last-child {
 .contact-liste a {
   color: var(--accent);
   word-break: break-all;
+}
+
+/* ---- 8. En-tete du CV : titre + poste vise ---- */
+.cv-entete {
+  margin-block: 3rem 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid var(--accent);
+}
+
+.cv-entete h1 {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 700;
+}
+
+.cv-poste {
+  margin: 0.5rem 0 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+/* ---- 9. Pied de page (toutes les pages) ---- */
+.site-footer {
+  margin-top: 4rem;
+  padding: 1.5rem 1.25rem;
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--texte-doux);
+  background-color: var(--fond-nav);
+  border-top: 1px solid var(--bordure);
+}
+
+.site-footer a {
+  color: var(--accent);
 }

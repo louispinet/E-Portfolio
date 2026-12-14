@@ -62,5 +62,14 @@
         {% endblock %}
 
         {% block body %}{% endblock %}
+
+        {# pied de page commun a toutes les pages : copyright + licence Creative Commons #}
+        <footer class="site-footer">
+            <p class="mb-1">{{ 'footer_copyright'|trans({'%annee%': 'now'|date('Y')}) }}</p>
+            <p class="mb-0">
+                {{ 'footer_licence'|trans }}
+                <a href="{{ 'footer_licence_url'|trans }}" rel="license noopener noreferrer" target="_blank">{{ 'footer_licence_nom'|trans }}</a>.
+            </p>
+        </footer>
     </body>
 </html>

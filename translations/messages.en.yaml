@@ -8,14 +8,23 @@ date_naissance1: date and place of birth
 date_naissance2: 15/11/2008 in Vichy
 assr2: holder of the ASSR 2 and PSC1 (first aid) certificates
 
-diplomes: Diplomas
+cv_poste_label: Target position
+cv_poste: Network administrator
+
+formations: Education
+but: BUT (Bachelor of Technology) in Networks and Telecommunications (R&T), IUT de Roanne, since September 2026.
 brevet: Brevet des collèges (middle school diploma) obtained in 2023, Jean-Baptiste Desfilhes middle school, Bellenaves.
 bac: French general Baccalauréat obtained in 2026, majoring in Computer Science (NSI) and Theatre. Madame de Staël high school, Montluçon.
 
-experience_professionnelle: Work experience
+experience_professionnelle: Professional Experience
 MixTelecom: Network technician and founder of MixTelecom SAS, August 2025 - present
 Hackcess: Member of Hackcess - student cybersecurity association, October 2026 - present
 RCC: Organiser of RCC'27 (Roanne Cyber Challenge 2027), October 2026 - present
+
+cv_comp_reseaux: "Networking: configuring switches and routers, DHCP, DNS and TFTP servers, packet analysis with Wireshark."
+cv_comp_systemes: "Systems: installing and administering Windows and Linux workstations."
+cv_comp_programmation: "Programming: Python, SQL, HTML and CSS (currently learning C and PHP)."
+cv_comp_outils: "Tools: Git, GitHub and VS Code."
 
 activites: Extracurricular activities
 tir: Sport shooting, September 2026 - present, i.e.
@@ -80,3 +89,10 @@ linkedin: LinkedIn
 github: GitHub
 site_mixtelecom: MixTelecom
 site_mixheberg: MixHeberg
+
+
+#english translation for the footer (every page)
+footer_copyright: "© %annee% Louis Pinet"
+footer_licence: "Unless otherwise stated, the content of this site is licensed under a"
+footer_licence_nom: "Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License (CC BY-NC-ND 4.0)"
+footer_licence_url: "https://creativecommons.org/licenses/by-nc-nd/4.0/deed.en"

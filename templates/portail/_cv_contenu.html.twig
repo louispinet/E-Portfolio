@@ -1,5 +1,9 @@
 {# contenu du CV, partage entre la page web (cv.html.twig) et le PDF (cv_pdf.html.twig) #}
-<h1>{{ 'title_cv'|trans }}</h1>
+{# en-tete : titre + poste vise #}
+<header class="cv-entete">
+    <h1>{{ 'title_cv'|trans }}</h1>
+    <p class="cv-poste">{{ 'cv_poste_label'|trans }} : {{ 'cv_poste'|trans }}</p>
+</header>
 
 <p>{{ 'nom'|trans }} : Pinet louis</p>
 <p>{{ 'adresse'|trans }} : 20/22 Rue Follereau Roanne.</p>
@@ -8,14 +12,20 @@
 <p>{{ 'date_naissance1'|trans }} : {{ 'date_naissance2'|trans }}</p>
 <p>{{ 'assr2'|trans }}</p>
 
-<h2>{{ 'diplomes'|trans }}:</h2>
+<h2 id="formations">{{ 'formations'|trans }}:</h2>
+<p>{{ 'but'|trans }}</p>
 <p>{{ 'brevet'|trans }}</p>
 <p>{{ 'bac'|trans }}</p>
 
-<h2>{{ 'experience_professionnelle'|trans }}:</h2>
+<h2 id="experiences">{{ 'experience_professionnelle'|trans }}:</h2>
 <p>{{ 'MixTelecom'|trans }} : {{ debuts.mixtelecom|duree }}</p>
 <p>{{ 'Hackcess'|trans }} : {{ debuts.hackcess|duree }}</p>
 <p>{{ 'RCC'|trans }} : {{ debuts.rcc_27|duree }}</p>
+
+<h2 id="competences">{{ 'title_competence'|trans }}:</h2>
+{% for domaine in ['reseaux', 'systemes', 'programmation', 'outils'] %}
+    <p>{{ ('cv_comp_' ~ domaine)|trans }}</p>
+{% endfor %}
 
 <h2>{{ 'activites'|trans }}:</h2>
 <p>{{ 'tir'|trans }} : {{ debuts.tir|duree }}</p>

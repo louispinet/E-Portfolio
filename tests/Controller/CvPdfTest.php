@@ -55,6 +55,10 @@ final class CvPdfTest extends WebTestCase
         self::assertStringContainsString('My CV', $html);
         self::assertStringContainsString('1 years, 2 months', $html);
         self::assertStringContainsString('CV generated on '.date('d/m/Y'), $html);
+        self::assertStringContainsString('Target position', $html);
+        self::assertStringContainsString('Professional Experience', $html);
+        // copyright + licence aussi en bas du PDF
+        self::assertStringContainsString('© '.date('Y').' Louis Pinet - CC BY-NC-ND 4.0', $html);
         // pas de menu ni de bouton dans le PDF
         self::assertStringNotContainsString('<nav', $html);
         self::assertStringNotContainsString('download-cv', $html);
