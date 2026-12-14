@@ -44,6 +44,7 @@
                         {% endfor %}
                     </ul>
                 </li>
+                <li><a href="{{ path('app_en_savoir_plus', {_locale: langue}) }}">{{ 'title_en_savoir_plus'|trans }}</a></li>
                 <li><a href="{{ path('app_contact', {_locale: langue}) }}">{{ 'title_contact'|trans }}</a></li>
 
                 {# bouton de changement de langue : renvoie vers la page courante dans l'autre langue #}

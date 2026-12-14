@@ -1,0 +1,31 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'title_en_savoir_plus'|trans }}{% endblock %}
+
+{% block body %}
+<h1>{{ 'title_en_savoir_plus'|trans }}</h1>
+
+<p>{{ 'en_savoir_plus_intro'|trans }}</p>
+
+{# pour ajouter une photo : la mettre dans assets/images/en-savoir-plus/ avec le nom du sujet
+   (ex. tir.jpg) : elle remplace automatiquement le cadre vide. Images libres de droits (pixabay.com). #}
+{% for theme, photos in themes %}
+    <h2 id="{{ theme }}">{{ ('plus_' ~ theme)|trans }}</h2>
+    <section class="plus-photos" aria-labelledby="{{ theme }}">
+        {% for photo in photos %}
+            {% set legende = ('plus_' ~ photo.id)|trans %}
+            <figure class="plus-photo" id="photo-{{ photo.id }}">
+                {% if photo.image %}
+                    <img src="{{ asset(photo.image) }}" alt="{{ legende }}" loading="lazy">
+                {% else %}
+                    {# cadre vide : le nom du fichier attendu n'est affiche qu'en developpement #}
+                    <div class="plus-photo-vide">
+                        {% if app.debug %}<code>assets/images/en-savoir-plus/{{ photo.id }}.jpg</code>{% endif %}
+                    </div>
+                {% endif %}
+                <figcaption>{{ legende }}</figcaption>
+            </figure>
+        {% endfor %}
+    </section>
+{% endfor %}
+{% endblock %}

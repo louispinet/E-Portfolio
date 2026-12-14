@@ -12,7 +12,7 @@ final class FooterTest extends WebTestCase
      */
     public static function pages(): iterable
     {
-        foreach (['index', 'cv', 'competence', 'contact'] as $page) {
+        foreach (['index', 'cv', 'competence', 'en-savoir-plus', 'contact'] as $page) {
             yield $page.' fr' => ['/'.$page, 'Sauf mention contraire', 'deed.fr'];
             yield $page.' en' => ['/'.$page.'/en', 'Unless otherwise stated', 'deed.en'];
         }

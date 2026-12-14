@@ -90,3 +90,23 @@ footer_copyright: "© %annee% Louis Pinet"
 footer_licence: "Sauf mention contraire, le contenu de ce site est mis à disposition selon les termes de la licence"
 footer_licence_nom: "Creative Commons Attribution - Pas d'Utilisation Commerciale - Pas de Modification 4.0 International (CC BY-NC-ND 4.0)"
 footer_licence_url: "https://creativecommons.org/licenses/by-nc-nd/4.0/deed.fr"
+
+
+#traduction française pour la page "Pour en savoir plus" (et son container sur l'accueil)
+title_en_savoir_plus: Pour en savoir plus
+en_savoir_plus_accroche: "Mes loisirs, mes passions, mes projets et mes envies, en images."
+en_savoir_plus_bouton: Découvrir
+en_savoir_plus_intro: "Au-delà du CV, voici ce qui m'anime en dehors des cours : mes loisirs, mes passions, les projets dans lesquels je m'investis et mes envies pour la suite."
+plus_loisirs: Loisirs
+plus_passions: Passions
+plus_projets: Projets
+plus_envies: Envies
+plus_tir: "Le tir sportif, que je pratique depuis septembre 2026."
+plus_hockey: "Le patin à glace et le hockey sur glace."
+plus_reseaux: "L'informatique, les réseaux et la cybersécurité."
+plus_jeux: "Les jeux vidéo d'aventure, d'exploration et d'action."
+plus_mixtelecom: "MixTelecom et MixHeberg, l'entreprise que j'ai fondée en 2025."
+plus_hackcess: "Hackcess, l'association étudiante de cybersécurité."
+plus_rcc: "L'organisation du RCC'27, le Roanne Cyber Challenge 2027."
+plus_metier: "Devenir administrateur réseaux."
+plus_alternance: "Trouver une alternance ou un stage pour l'année prochaine."

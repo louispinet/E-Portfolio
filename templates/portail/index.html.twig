@@ -42,5 +42,18 @@
         </div>
     </section>
 
+    {# container Bootswatch "Pour en savoir plus" : mene a la page photos #}
+    <section id="pour-en-savoir-plus" class="container home-more card border-0 shadow-lg mt-5">
+        <div class="card-body p-4 p-md-5 d-flex flex-column flex-md-row align-items-md-center gap-3">
+            <div class="flex-grow-1">
+                <h2 class="home-section-title mb-2">{{ 'title_en_savoir_plus'|trans }}</h2>
+                <p class="mb-0 home-subtitle">{{ 'en_savoir_plus_accroche'|trans }}</p>
+            </div>
+            <a href="{{ path('app_en_savoir_plus', {_locale: app.request.locale}) }}" class="btn btn-success btn-lg home-btn" id="home-en-savoir-plus">
+                {{ 'en_savoir_plus_bouton'|trans }}
+            </a>
+        </div>
+    </section>
+
 </main>
 {% endblock %}

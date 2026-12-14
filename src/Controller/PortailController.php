@@ -4,6 +4,8 @@ namespace App\Controller;
 
 use App\Service\CvPdfGenerator;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\AssetMapper\AssetMapperInterface;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpFoundation\HeaderUtils;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -14,6 +16,16 @@ use Symfony\Component\Routing\Attribute\Route;
 final class PortailController extends AbstractController
 {
     private const LANGUES = ['fr', 'en'];
+
+    // page "Pour en savoir plus" : une photo par sujet, rangees par theme.
+    // la photo d'un sujet est assets/images/en-savoir-plus/<sujet>.jpg (ou .jpeg, .png, .webp)
+    private const PHOTOS = [
+        'loisirs' => ['tir', 'hockey'],
+        'passions' => ['reseaux', 'jeux'],
+        'projets' => ['mixtelecom', 'hackcess', 'rcc'],
+        'envies' => ['metier', 'alternance'],
+    ];
+    private const EXTENSIONS_PHOTO = ['jpg', 'jpeg', 'png', 'webp'];
 
     // racine du site : on choisit la langue du visiteur (voir langueDuVisiteur)
     #[Route('/', name: 'app_racine')]
@@ -78,6 +90,32 @@ final class PortailController extends AbstractController
     public function competence(): Response
     {
         return $this->render('portail/competence.html.twig');
+    }
+
+    #[Route('/en-savoir-plus/{_locale}', name: 'app_en_savoir_plus', requirements: ['_locale' => 'fr|en'], defaults: ['_locale' => 'fr'])]
+    public function enSavoirPlus(#[Autowire(service: 'asset_mapper')] AssetMapperInterface $assetMapper): Response
+    {
+        // pour chaque sujet : le chemin de sa photo, ou null tant qu'elle n'a pas ete ajoutee
+        $themes = [];
+        foreach (self::PHOTOS as $theme => $sujets) {
+            foreach ($sujets as $sujet) {
+                $themes[$theme][] = ['id' => $sujet, 'image' => $this->photoDuSujet($assetMapper, $sujet)];
+            }
+        }
+
+        return $this->render('portail/en_savoir_plus.html.twig', ['themes' => $themes]);
+    }
+
+    private function photoDuSujet(AssetMapperInterface $assetMapper, string $sujet): ?string
+    {
+        foreach (self::EXTENSIONS_PHOTO as $extension) {
+            $chemin = sprintf('images/en-savoir-plus/%s.%s', $sujet, $extension);
+            if (null !== $assetMapper->getAsset($chemin)) {
+                return $chemin;
+            }
+        }
+
+        return null;
     }
 
     /**

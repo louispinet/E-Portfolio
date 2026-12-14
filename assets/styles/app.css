@@ -390,3 +390,49 @@ body > ul > li:last-child {
 .site-footer a {
   color: var(--accent);
 }
+
+/* ---- 10. Page "Pour en savoir plus" ---- */
+.home-more {
+  border-radius: 1.25rem;
+  background:
+    radial-gradient(circle at 90% 10%, rgba(0, 188, 140, 0.2), transparent 45%),
+    var(--fond-carte);
+}
+
+.plus-photos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(16rem, 100%), 1fr));
+  gap: 1rem;
+}
+
+.plus-photo {
+  margin: 0;
+  overflow: hidden;
+  background-color: var(--fond-carte);
+  border: 1px solid var(--bordure);
+  border-radius: var(--arrondi);
+}
+
+.plus-photo img,
+.plus-photo-vide {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+/* cadre visible tant que la photo n'est pas ajoutee */
+.plus-photo-vide {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  font-size: 0.8rem;
+  text-align: center;
+  border-bottom: 2px dashed rgba(255, 255, 255, 0.25);
+}
+
+.plus-photo figcaption {
+  padding: 0.75rem 1rem;
+  color: var(--texte-doux);
+}

@@ -55,7 +55,7 @@ final class LanguageTest extends WebTestCase
 
         $liens = $crawler->filter('nav a:not(#switch-language)')->each(fn ($a) => explode('#', $a->attr('href'))[0]);
         self::assertSame(
-            ['/index/en', '/cv/en', '/competence/en', '/competence/en', '/competence/en', '/competence/en', '/contact/en'],
+            ['/index/en', '/cv/en', '/competence/en', '/competence/en', '/competence/en', '/competence/en', '/en-savoir-plus/en', '/contact/en'],
             $liens,
         );
         self::assertSelectorExists('html[lang="en"]');
@@ -65,7 +65,7 @@ final class LanguageTest extends WebTestCase
     {
         $client = static::createClient();
 
-        foreach (['/index', '/cv', '/competence', '/contact'] as $url) {
+        foreach (['/index', '/cv', '/competence', '/en-savoir-plus', '/contact'] as $url) {
             $crawler = $client->request('GET', $url);
             self::assertResponseIsSuccessful();
             self::assertSelectorExists('html[lang="fr"]');
