@@ -2,11 +2,41 @@
 
 {% block title %}{{ 'title_competence'|trans }}{% endblock %}
 
+{# preuves en images : fichier dans assets/images/competences/ => cle de traduction de la legende.
+   Pour ajouter une photo : la mettre dans ce dossier puis l'ajouter a la liste de sa competence. #}
+{% set photos = {
+    administrer: {
+        'wireshark-ping-ipv6.jpg': 'photo_wireshark',
+        'switch-cisco-cablage.jpg': 'photo_switch',
+    },
+    connecter: {
+        'prise-rj45-cablage.jpg': 'photo_rj45',
+        'prise-murale-cablage.jpg': 'photo_prise_murale',
+        'test-cable-fluke.jpg': 'photo_fluke',
+    },
+    programmer: {
+        'arduino-clavier.jpg': 'photo_arduino',
+        'arduino-clavier-code.png': 'photo_arduino_code',
+    },
+} %}
+
+{% macro preuves(competence, photos) %}
+    <section class="competence-photos" aria-labelledby="{{ competence }}">
+        {% for fichier, legende in photos[competence] %}
+            {% set url = asset('images/competences/' ~ fichier) %}
+            <figure class="competence-photo">
+                {# clic : la photo en grand dans un nouvel onglet #}
+                <a href="{{ url }}" target="_blank" rel="noopener">
+                    <img src="{{ url }}" alt="{{ legende|trans }}" loading="lazy">
+                </a>
+                <figcaption>{{ legende|trans }}</figcaption>
+            </figure>
+        {% endfor %}
+    </section>
+{% endmacro %}
+
 {% block body %}
 <h1>{{ 'title_competence'|trans }}</h1>
-
-{# pour ajouter une photo : la mettre dans assets/images/ puis, dans la section voulue :
-   <img src="{{ asset('images/ma-photo.jpg') }}" alt="description"> #}
 
 <h2 id="administrer">{{ 'administrer'|trans }}</h2>
 <ul>
@@ -14,14 +44,14 @@
     <li>{{ 'A2'|trans }}</li>
     <li>{{ 'A3'|trans }}</li>
 </ul>
-<section class="competence-photos" aria-labelledby="administrer">
-    {# photos : administrer #}
-</section>
+{{ _self.preuves('administrer', photos) }}
 
 <h2 id="connecter">{{ 'connecter'|trans }}</h2>
-<section class="competence-photos" aria-labelledby="connecter">
-    {# photos : connecter #}
-</section>
+<ul>
+    <li>{{ 'C_cablage'|trans }}</li>
+    <li>{{ 'C_mesures'|trans }}</li>
+</ul>
+{{ _self.preuves('connecter', photos) }}
 
 <h2 id="programmer">{{ 'programmer'|trans }}</h2>
 <ul>
@@ -30,8 +60,6 @@
     <li>{{ 'P3'|trans }}</li>
     <li>{{ 'P4'|trans }}</li>
 </ul>
-<section class="competence-photos" aria-labelledby="programmer">
-    {# photos : programmer #}
-</section>
+{{ _self.preuves('programmer', photos) }}
 
 {% endblock %}

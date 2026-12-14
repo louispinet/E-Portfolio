@@ -76,6 +76,17 @@ P2: "I use VS Code to program in Python, HTML and CSS. I am learning C and PHP."
 P3: "I can turn a given algorithm into a program and justify my choices."
 P4: "I can create SQL databases, then use and manipulate them in my Python programs."
 
+# connect: texts and photo captions (evidence)
+C_cablage: "Wire and test a copper link: terminating RJ45 sockets (twisted pairs), then certifying the cable with a tester."
+C_mesures: "Carry out a measurement campaign across the IUT buildings, recording the results point by point on the floor plans."
+photo_wireshark: "Wireshark capture of an IPv6 ping with 2000-byte packets, showing IPv6 fragmentation and DHCP requests."
+photo_switch: "Cabling a Cisco switch in the networking lab."
+photo_rj45: "Terminating an RJ45 socket: each twisted pair follows the colour code."
+photo_prise_murale: "Fitting an RJ45 connector into a wall socket."
+photo_fluke: "Testing the cable with a Fluke CableIQ: passed for 10BASE-T, 100BASE-TX and 1000BASE-T."
+photo_arduino: "4x3 matrix keypad wired to an Arduino Uno board."
+photo_arduino_code: "The C program that scans the keypad row by row to find the key pressed."
+
 
 #english translation for the PDF CV download
 telecharger_cv: "📄 Download my CV (PDF)"

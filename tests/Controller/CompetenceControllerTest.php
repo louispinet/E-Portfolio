@@ -50,6 +50,41 @@ final class CompetenceControllerTest extends WebTestCase
         self::assertSelectorTextContains('h2 + ul li', 'Wireshark');
     }
 
+    public function testEachCompetenceShowsItsEvidencePhotosWithCaptions(): void
+    {
+        $client = static::createClient();
+        $client->request('GET', '/competence');
+
+        self::assertSelectorCount(2, 'section[aria-labelledby="administrer"] figure.competence-photo');
+        self::assertSelectorCount(3, 'section[aria-labelledby="connecter"] figure.competence-photo');
+        self::assertSelectorCount(2, 'section[aria-labelledby="programmer"] figure.competence-photo');
+        self::assertSelectorTextContains('section[aria-labelledby="connecter"]', 'Fluke CableIQ');
+        // la section connecter n'est plus vide
+        self::assertSelectorTextContains('#connecter + ul', 'prises RJ45');
+
+        $client->request('GET', '/competence/en');
+        self::assertSelectorTextContains('section[aria-labelledby="programmer"] figcaption', 'matrix keypad');
+    }
+
+    public function testEvidencePhotosAreServedAndLinkToFullSize(): void
+    {
+        $client = static::createClient();
+        $crawler = $client->request('GET', '/competence');
+
+        $images = $crawler->filter('figure.competence-photo');
+        self::assertCount(7, $images);
+
+        foreach ($images as $figure) {
+            $img = $figure->getElementsByTagName('img')->item(0);
+            $lien = $figure->getElementsByTagName('a')->item(0);
+            self::assertSame($img->getAttribute('src'), $lien->getAttribute('href'));
+            self::assertNotSame('', $img->getAttribute('alt'));
+
+            $client->request('GET', $img->getAttribute('src'));
+            self::assertResponseIsSuccessful();
+        }
+    }
+
     public function testFrenchSkillsAreSpelledCorrectly(): void
     {
         $client = static::createClient();

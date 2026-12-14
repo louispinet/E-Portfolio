@@ -436,3 +436,38 @@ body > ul > li:last-child {
   padding: 0.75rem 1rem;
   color: var(--texte-doux);
 }
+
+/* ---- 11. Page competences : photos avec legende (preuves) ---- */
+.competence-photo {
+  margin: 0;
+  overflow: hidden;
+  background-color: var(--fond-carte);
+  border: 1px solid var(--bordure);
+  border-radius: var(--arrondi);
+}
+
+.competence-photo a {
+  display: block;
+}
+
+/* photos de TP en portrait : cadre 3/4, la capture d'ecran du code n'est pas coupee */
+.competence-photos .competence-photo img {
+  aspect-ratio: 3 / 4;
+  border-radius: 0;
+  transition: transform 0.2s ease;
+}
+
+.competence-photos .competence-photo img[src*="code"] {
+  object-fit: contain;
+  background-color: #1e1e1e;
+}
+
+.competence-photo a:hover img {
+  transform: scale(1.03);
+}
+
+.competence-photo figcaption {
+  padding: 0.75rem 1rem;
+  font-size: 0.9rem;
+  color: var(--texte-doux);
+}

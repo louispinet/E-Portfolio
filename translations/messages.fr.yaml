@@ -71,6 +71,17 @@ P2: "Je connais VS Code pour programmer en Python, HTML et CSS. J'apprends le la
 P3: "Je peux transformer un algorithme donné en programme, et justifier mes choix."
 P4: "Je peux créer des bases de données en SQL, les utiliser et les manipuler dans mes programmes Python."
 
+# connecter : textes et legendes des photos (preuves)
+C_cablage: "Câbler et tester une liaison cuivre : raccordement de prises RJ45 (paires torsadées) puis certification du câble au testeur."
+C_mesures: "Réaliser une campagne de mesures dans les bâtiments de l'IUT, en relevant les résultats point par point sur les plans."
+photo_wireshark: "Capture Wireshark d'un ping IPv6 avec des paquets de 2000 octets : on voit la fragmentation IPv6 et les requêtes DHCP."
+photo_switch: "Câblage d'un switch Cisco en salle de TP réseaux."
+photo_rj45: "Raccordement d'une prise RJ45 : chaque paire torsadée est placée selon le code couleur."
+photo_prise_murale: "Montage d'un connecteur RJ45 dans une prise murale."
+photo_fluke: "Test du câble au Fluke CableIQ : validé en 10BASE-T, 100BASE-TX et 1000BASE-T."
+photo_arduino: "Clavier matriciel 4x3 branché sur une carte Arduino Uno."
+photo_arduino_code: "Le programme en C qui lit le clavier ligne par ligne pour trouver la touche appuyée."
+
 #traduction française pour le téléchargement du CV en PDF
 telecharger_cv: "📄 Télécharger mon CV (PDF)"
 cv_genere_le: "CV généré le %date% - Louis Pinet"
