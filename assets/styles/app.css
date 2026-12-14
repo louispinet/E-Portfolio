@@ -471,3 +471,10 @@ body > ul > li:last-child {
   font-size: 0.9rem;
   color: var(--texte-doux);
 }
+
+/* logos (projets) : affiches en entier, sans etre coupes */
+#photo-hackcess img,
+#photo-rcc img {
+  object-fit: contain;
+  padding: 1.5rem;
+}

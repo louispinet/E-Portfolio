@@ -111,9 +111,9 @@ footer_licence_url: "https://creativecommons.org/licenses/by-nc-nd/4.0/deed.en"
 
 #english translation for the "Learn more" page (and its container on the home page)
 title_en_savoir_plus: Learn more
-en_savoir_plus_accroche: "My hobbies, passions, projects and ambitions, in pictures."
+en_savoir_plus_accroche: "My hobbies and passions, in pictures."
 en_savoir_plus_bouton: Discover
-en_savoir_plus_intro: "Beyond my CV, here is what drives me outside of class: my hobbies, my passions, the projects I am involved in and my ambitions for the future."
+en_savoir_plus_intro: "Beyond my CV, here is what drives me outside of class: my hobbies and my passions."
 plus_loisirs: Hobbies
 plus_passions: Passions
 plus_projets: Projects
@@ -121,7 +121,8 @@ plus_envies: Ambitions
 plus_tir: "Sport shooting, which I have been practising since September 2026."
 plus_hockey: "Ice skating and ice hockey."
 plus_reseaux: "Computing, networking and cybersecurity."
-plus_jeux: "Adventure, exploration and action video games."
+plus_jeux: "Action video games, such as Helldivers (image © Arrowhead Game Studios / Sony Interactive Entertainment)."
+plus_minecraft: "Minecraft with the Create mod: designing machines and automating production lines (image © Mojang)."
 plus_mixtelecom: "MixTelecom and MixHeberg, the company I founded in 2025."
 plus_hackcess: "Hackcess, the student cybersecurity association."
 plus_rcc: "Organising RCC'27, the Roanne Cyber Challenge 2027."

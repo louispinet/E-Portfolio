@@ -28,45 +28,42 @@ final class EnSavoirPlusTest extends WebTestCase
         self::assertSelectorTextContains('#pour-en-savoir-plus h2', 'Pour en savoir plus');
     }
 
-    public function testPageShowsTheFourThemesWithAPhotoSlotPerSubject(): void
+    public function testPageShowsOnlyThemesAndSubjectsThatHavePhotos(): void
     {
         $client = static::createClient();
         $client->request('GET', '/en-savoir-plus');
 
         self::assertResponseIsSuccessful();
         self::assertSelectorTextContains('h1', 'Pour en savoir plus');
-        foreach (['loisirs' => 'Loisirs', 'passions' => 'Passions', 'projets' => 'Projets', 'envies' => 'Envies'] as $id => $titre) {
-            self::assertSelectorTextContains('h2#'.$id, $titre);
-        }
-        self::assertSelectorCount(9, 'figure.plus-photo');
+        self::assertSelectorTextContains('h2#loisirs', 'Loisirs');
+        self::assertSelectorTextContains('h2#passions', 'Passions');
+
+        // themes et sujets sans photo : en commentaire dans le controleur, donc absents
+        self::assertSelectorTextContains('h2#projets', 'Projets');
+        self::assertSelectorNotExists('h2#envies');
+        self::assertSelectorNotExists('#photo-reseaux');
+        self::assertSelectorNotExists('.plus-photo-vide');
+
+        self::assertSelectorCount(7, 'figure.plus-photo');
         self::assertSelectorTextContains('#photo-tir figcaption', 'Le tir sportif');
+        self::assertSelectorTextContains('#photo-minecraft figcaption', 'mod Create');
     }
 
-    public function testAddedPhotoReplacesEmptyFrame(): void
+    public function testEveryShownSubjectHasItsPhoto(): void
     {
-        $dossier = \dirname(__DIR__, 2).'/assets/images/en-savoir-plus';
-        $creeDossier = !is_dir($dossier);
-        if ($creeDossier) {
-            mkdir($dossier, 0o777, true);
+        $client = static::createClient();
+        $crawler = $client->request('GET', '/en-savoir-plus');
+
+        $sources = [];
+        foreach (['tir', 'hockey', 'jeux', 'minecraft', 'mixtelecom', 'hackcess', 'rcc'] as $sujet) {
+            self::assertSelectorExists('#photo-'.$sujet.' img');
+            $sources[] = $crawler->filter('#photo-'.$sujet.' img')->attr('src');
         }
-        $fichier = $dossier.'/jeux.png';
-        self::assertFileDoesNotExist($fichier, 'une vraie photo jeux.png existe deja : test ignore pour ne pas l\'effacer');
-        // PNG 1x1 transparent
-        file_put_contents($fichier, base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII='));
 
-        try {
-            $client = static::createClient();
-            $client->request('GET', '/en-savoir-plus');
-
-            self::assertSelectorExists('#photo-jeux img[alt="Les jeux vidéo d\'aventure, d\'exploration et d\'action."]');
-            self::assertSelectorNotExists('#photo-jeux .plus-photo-vide');
-            // les autres sujets gardent leur cadre vide
-            self::assertSelectorExists('#photo-tir .plus-photo-vide');
-        } finally {
-            unlink($fichier);
-            if ($creeDossier) {
-                rmdir($dossier);
-            }
+        // chaque photo est bien servie (y compris le .avif et le .webp)
+        foreach ($sources as $src) {
+            $client->request('GET', $src);
+            self::assertResponseIsSuccessful();
         }
     }
 
@@ -77,7 +74,8 @@ final class EnSavoirPlusTest extends WebTestCase
 
         self::assertResponseIsSuccessful();
         self::assertSelectorTextContains('h1', 'Learn more');
-        self::assertSelectorTextContains('h2#envies', 'Ambitions');
+        self::assertSelectorTextContains('h2#passions', 'Passions');
+        self::assertSelectorTextContains('#photo-minecraft figcaption', 'Create mod');
     }
 
     public function testMenuLinksToLearnMorePage(): void

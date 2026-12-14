@@ -18,14 +18,16 @@ final class PortailController extends AbstractController
     private const LANGUES = ['fr', 'en'];
 
     // page "Pour en savoir plus" : une photo par sujet, rangees par theme.
-    // la photo d'un sujet est assets/images/en-savoir-plus/<sujet>.jpg (ou .jpeg, .png, .webp)
+    // la photo d'un sujet est assets/images/en-savoir-plus/<sujet>.jpg (ou .jpeg, .png, .webp, .avif)
+    // sujets et themes sans photo pour l'instant : en commentaire, a remettre une fois la photo ajoutee
+    // (leurs legendes sont deja dans les traductions)
     private const PHOTOS = [
         'loisirs' => ['tir', 'hockey'],
-        'passions' => ['reseaux', 'jeux'],
+        'passions' => [/* 'reseaux', */ 'jeux', 'minecraft'],
         'projets' => ['mixtelecom', 'hackcess', 'rcc'],
-        'envies' => ['metier', 'alternance'],
+        // 'envies' => ['metier', 'alternance'],
     ];
-    private const EXTENSIONS_PHOTO = ['jpg', 'jpeg', 'png', 'webp'];
+    private const EXTENSIONS_PHOTO = ['jpg', 'jpeg', 'png', 'webp', 'avif'];
 
     // racine du site : on choisit la langue du visiteur (voir langueDuVisiteur)
     #[Route('/', name: 'app_racine')]
